@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), Georgia, Cambria, serif;
+  --font-mono: var(--font-mono), monospace;
+
+  /* 5 Exact Palette Tokens from User Image */
+  --color-pal-1: #0B1425; /* Midnight Navy (Darkest) */
+  --color-pal-2: #1F3952; /* Deep Slate Navy (Cards/Fills) */
+  --color-pal-3: #4C718E; /* Steel Blue (Borders/Accents) */
+  --color-pal-4: #8EB0C9; /* Soft Ice Blue (Secondary/Details) */
+  --color-pal-5: #C9DBE9; /* Frost White-Blue (Primary Text/Highlights) */
+
+  --color-canvas: #000000;
+  --color-card-bg: #0B1425;
+  --color-border-accent: #4C718E;
+  --color-text-primary: #C9DBE9;
+  --color-text-secondary: #8EB0C9;
+  --color-text-muted: #6B88A2;
+}
+
+:root {
+  --background: #000000;
+  --foreground: #C9DBE9;
+}
+
+body {
+  background-color: #000000;
+  color: #C9DBE9;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Subtle tech blueprint grid using #4C718E */
+.bg-tech-grid {
+  background-image: linear-gradient(to right, rgba(76, 113, 142, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(76, 113, 142, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #1F3952;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4C718E;
+}
+
+/* Tech Bento with Exact Palette over Pure Black */
+.tech-card {
+  background: rgba(11, 20, 37, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(76, 113, 142, 0.45);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.tech-card-solid {
+  background: #0B1425;
+  border: 1px solid rgba(76, 113, 142, 0.5);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.tech-nav {
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(76, 113, 142, 0.35);
+}
+
+/* Hover transitions with restrained lighting */
+.glow-card-hover {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.glow-card-hover:hover {
+  border-color: rgba(142, 176, 201, 0.7);
+  border-top-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 14px 34px -10px rgba(11, 20, 37, 0.8), 0 0 20px -5px rgba(56, 189, 248, 0.15), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Monospace & Pill Badges */
+.badge-pill {
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Continuous Infinite Marquee with Pause on Hover */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 45s linear infinite;
+}
+
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
+}

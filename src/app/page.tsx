@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { portfolioData } from "@/data/portfolioData";
+import { softwareTools } from "@/data/softwareStack";
 import {
   Briefcase,
   Award,
@@ -13,32 +14,38 @@ import {
   ChevronDown,
   Star,
   Sparkles,
-  ShieldCheck,
-  TrendingUp,
   CheckCircle2,
   X,
-  GraduationCap,
   Eye,
-  Check,
-  ArrowRight,
   Play,
   Pause,
   Cpu,
+  MapPin,
+  Calendar,
+  Languages,
+  Scale,
+  Send,
+  Phone,
+  Globe,
+  ArrowUpRight,
+  Layers,
+  Sun,
+  Moon,
 } from "lucide-react";
-import { softwareTools } from "@/data/softwareStack";
 
 export default function PortfolioPage() {
+  const [lang, setLang] = useState<"en" | "es">("en");
+  const [themeMode, setThemeMode] = useState<"hybrid" | "dark">("hybrid");
+  const isHybrid = themeMode === "hybrid";
   const {
     personal,
     experience,
     freelanceTestimonials,
     linkedinRecommendations = [],
-    education,
     certifications,
   } = portfolioData;
 
-  // State management
-  const [selectedExpId, setSelectedExpId] = useState<string>(experience[0].id);
+  const [selectedExpId, setSelectedExpId] = useState<string>(experience[0]?.id || "");
   const [expandedAiExpIds, setExpandedAiExpIds] = useState<Record<string, boolean>>({});
   const [testimonialTab, setTestimonialTab] = useState<"all" | "linkedin" | "upwork">("all");
   const [isMarqueePaused, setIsMarqueePaused] = useState(false);
@@ -51,7 +58,276 @@ export default function PortfolioPage() {
     }));
   };
 
-  // Marquee data preparation
+  const t = {
+    en: {
+      nav: {
+        specialties: "Specialties",
+        experience: "Experience",
+        about: "About Me",
+        testimonials: "Testimonials",
+        credentials: "Credentials",
+        techStack: "Tech Stack",
+        contact: "Direct Contact",
+      },
+      hero: {
+        badge: "Bilingual CPA & Legal Intelligence Specialist",
+        title: "ALFREDO FERRER",
+        subtitle: "Tech-Driven Accountant | Lawyer",
+        headline: "Bilingual CPA with 9+ years of experience delivering accurate, technology-driven financial operations, US GAAP compliance, and intelligent process automation for US and international businesses.",
+        stats: {
+          experience: "9+ Years Experience",
+          gaap: "US GAAP & Accounting",
+          upwork: "Upwork 5.0★ Top Rated Plus",
+          english: "C1 Advanced English",
+        },
+        buttons: {
+          github: "GITHUB PROFILE",
+          resume: "VIEW RESUME (PDF)",
+          upwork: "UPWORK PROFILE",
+        },
+        cardBadge: {
+          title: "9+ YEARS OF EXPERIENCE",
+          subtitle: "Dual Degree: CPA + Attorney at Law",
+        },
+      },
+      aboutIntro: {
+        tag: "ABOUT ME",
+        title: "Hi, I'm Alfredo. I make financial operations calm, accurate, and automated.",
+        body: "Over the past 9+ years as a bilingual CPA, I've worked remotely with US and international companies to take the headache out of financial operations. From day-to-day bookkeeping, reconciliations, and AP/AR to multi-entity reporting across construction, logistics, and services—I keep your books spotless. But I also build modern AI automations and workflows so your team spends less time copying data and more time growing.",
+        pills: [
+          "✨ 9+ Years Bilingual Remote CPA",
+          "📊 Spotless Multi-Entity Books & Closes",
+          "⚡ AI Workflows & Process Automations",
+        ],
+      },
+      specialties: {
+        tag: "AREAS OF EXPERTISE",
+        title: "CORE SPECIALIZATIONS & VALUE DELIVERY",
+        subtitle: "High-precision financial management, regulatory compliance, and intelligent automation designed for global businesses.",
+        cards: [
+          {
+            title: "FULL-CYCLE ACCOUNTING",
+            desc: "US GAAP compliance, multi-currency reconciliations, AP/AR workflows, job costing, and executive month-end close.",
+          },
+          {
+            title: "PROCESS AUTOMATION",
+            desc: "Workflow orchestration, custom Python tools, n8n pipelines, API integrations, and autonomous AI agents to eliminate manual administrative bottlenecks.",
+          },
+          {
+            title: "LEGAL & COMPLIANCE",
+            desc: "Corporate legal oversight, service agreements, internal audit readiness, cross-border entity structuring, and commercial compliance.",
+          },
+          {
+            title: "MULTI-ENTITY FINANCE",
+            desc: "Project-based job costing, consolidated balance sheets, and real-time executive financial modeling for rapid decision-making.",
+          },
+        ],
+      },
+      experience: {
+        tag: "SELECTED WORK EXPERIENCE",
+        title: "CAREER RECORD & KEY ENGAGEMENTS",
+        subtitle: "Verified professional track record in corporate accounting management and remote finance for US firms.",
+        achievementsTitle: "Key Achievements & Responsibilities:",
+        aiTitle: "AI & Automation Deployments:",
+        sidebar: {
+          title: "ABOUT ME",
+          locationLabel: "Location",
+          locationVal: "Maracaibo, Venezuela (Global Remote)",
+          expLabel: "Experience",
+          expVal: "9+ Years in Finance & Auditing",
+          dualLabel: "Dual Degree",
+          dualVal: "Certified Public Accountant (CPA) + Attorney at Law (LLB)",
+          langLabel: "Languages",
+          langVal: "English (C1 Advanced) & Spanish (Native)",
+          upworkLabel: "Upwork Reputation",
+          upworkVal: "5.0 / 5.0 ★ Flawless Rating",
+          availLabel: "Availability",
+          availVal: "Immediate / Remote US Contracts",
+          cta: "Send Direct Message",
+        },
+      },
+      testimonials: {
+        tag: "CLIENT TESTIMONIALS & ENDORSEMENTS",
+        title: "VERIFIED REPUTATION (UPWORK & LINKEDIN)",
+        subtitle: "Authentic evaluations and endorsements from executives, corporate attorneys, and US company founders.",
+        tabs: {
+          all: "All Reviews",
+          upwork: "Upwork Reviews",
+          linkedin: "LinkedIn Recommendations",
+        },
+        marqueeHint: "Continuous motion • Hover over any card to pause and read",
+        playBtn: "Resume",
+        pauseBtn: "Pause",
+        linkedinBtn: "LinkedIn Profile",
+        upworkBtn: "Upwork 5.0★",
+      },
+      certifications: {
+        tag: "VERIFIED CREDENTIALS & LICENSES",
+        title: "PROFESSIONAL CERTIFICATIONS & LICENSES",
+        subtitle: "Official academic backing and verifiable licenses. Click any card to inspect the official document.",
+        viewDoc: "View Document",
+        modal: {
+          tag: "Official Credential Record",
+          status: "Status:",
+          issued: "Issue Date:",
+          licenseId: "License ID:",
+          score: "Verified Score:",
+          openPdf: "Open Official PDF",
+          close: "Close",
+        },
+      },
+      techStack: {
+        tag: "OPERATIONAL SYSTEMS & TOOLS",
+        title: "SOFTWARE & AI COPILOT ECOSYSTEM",
+        subtitle: "Enterprise accounting platforms, spreadsheet modeling, AI coding copilots, and workflow automation platforms.",
+      },
+      footer: {
+        headline: "LET'S BUILD YOUR FINANCIAL OPERATION TOGETHER",
+        subtitle: "Available for remote US corporate contracts, process automation deployments, and executive accounting consulting.",
+        emailLabel: "E-MAIL",
+        phoneLabel: "PHONE / WHATSAPP",
+        linkedinLabel: "LINKEDIN",
+        copyright: "© " + new Date().getFullYear() + " Alfredo Ferrer. Redesigned with refined editorial aesthetics.",
+        top: "Back to Top ↑",
+        original: "View Original Version",
+      },
+    },
+    es: {
+      nav: {
+        specialties: "Especialidades",
+        experience: "Experiencia",
+        about: "Sobre Mí",
+        testimonials: "Testimonios",
+        credentials: "Credenciales",
+        techStack: "Sistemas",
+        contact: "Contacto Directo",
+      },
+      hero: {
+        badge: "CPA Bilingüe & Especialista en Inteligencia Legal",
+        title: "ALFREDO FERRER",
+        subtitle: "Contador Tecnológico | Abogado",
+        headline: "CPA bilingüe con más de 9 años de experiencia entregando operaciones financieras precisas, cumplimiento US GAAP y automatización inteligente de procesos para empresas en EE. UU. e internacionales.",
+        stats: {
+          experience: "9+ Años de Experiencia",
+          gaap: "US GAAP & Contabilidad Integral",
+          upwork: "Upwork 5.0★ Top Rated Plus",
+          english: "Inglés C1 Avanzado",
+        },
+        buttons: {
+          github: "PERFIL GITHUB",
+          resume: "VER RESUME (PDF)",
+          upwork: "PERFIL UPWORK",
+        },
+        cardBadge: {
+          title: "9+ AÑOS DE EXPERIENCIA",
+          subtitle: "Doble Titulación: CPA + Abogado",
+        },
+      },
+      aboutIntro: {
+        tag: "SOBRE MÍ",
+        title: "Hola, soy Alfredo. Hago que tus operaciones financieras sean ordenadas, confiables y automatizadas.",
+        body: "Durante más de 9 años como CPA bilingüe, he colaborado en remoto con empresas de EE. UU. e internacionales para quitarles el dolor de cabeza de sus finanzas. Me encargo de todo el ciclo contable: conciliaciones, cuentas por cobrar/pagar, costeo de proyectos y cierres mensuales en industrias como construcción, logística y servicios. Además, diseño integraciones y automatizaciones con IA para que tu equipo pase menos tiempo copiando datos y más tiempo creciendo.",
+        pills: [
+          "✨ 9+ Años como CPA Remoto Bilingüe",
+          "📊 Contabilidad Multi-Entidad & Cierres Impecables",
+          "⚡ Flujos de Automatización & IA",
+        ],
+      },
+      specialties: {
+        tag: "ÁREAS DE ESPECIALIDAD",
+        title: "ESPECIALIZACIONES CLAVE & VALOR AGREGADO",
+        subtitle: "Gestión financiera de alta precisión, cumplimiento normativo y automatización inteligente para negocios globales.",
+        cards: [
+          {
+            title: "FULL-CYCLE ACCOUNTING",
+            desc: "Cumplimiento US GAAP, conciliaciones multimoneda, flujos AP/AR, costeo por proyecto (Job Costing) y cierre contable mensual ejecutivo.",
+          },
+          {
+            title: "PROCESS AUTOMATION",
+            desc: "Orquestación de flujos de trabajo, scripts personalizados en Python, pipelines con n8n, integraciones API y agentes autónomos de IA para eliminar cuellos de botella administrativos.",
+          },
+          {
+            title: "LEGAL & COMPLIANCE",
+            desc: "Supervisión legal mercantil, redacción de acuerdos de servicio, preparación para auditorías internas y cumplimiento normativo corporativo.",
+          },
+          {
+            title: "MULTI-ENTITY FINANCE",
+            desc: "Costeo por proyectos (Job Costing), balances consolidados y reportería gerencial ejecutiva en tiempo real para toma ágil de decisiones.",
+          },
+        ],
+      },
+      experience: {
+        tag: "EXPERIENCIA LABORAL SELECCIONADA",
+        title: "TRAYECTORIA PROFESIONAL & HITOS CLAVE",
+        subtitle: "Historial profesional verificado en gestión contable corporativa y finanzas remotas para firmas en EE. UU.",
+        achievementsTitle: "Logros y Responsabilidades Clave:",
+        aiTitle: "Innovaciones & Automatizaciones con IA:",
+        sidebar: {
+          title: "SOBRE MÍ",
+          locationLabel: "Ubicación",
+          locationVal: "Maracaibo, Venezuela (Remoto Global)",
+          expLabel: "Experiencia",
+          expVal: "9+ Años en Finanzas y Auditoría",
+          dualLabel: "Formación Dual",
+          dualVal: "Contador Público (CPA) + Abogado (LLB)",
+          langLabel: "Idiomas",
+          langVal: "Inglés C1 Avanzado & Español Nativo",
+          upworkLabel: "Reputación Upwork",
+          upworkVal: "5.0 / 5.0 ★ Calificación Impecable",
+          availLabel: "Disponibilidad",
+          availVal: "Inmediata / Contratos Remotos en EE. UU.",
+          cta: "Enviar Mensaje Directo",
+        },
+      },
+      testimonials: {
+        tag: "TESTIMONIOS & RECOMENDACIONES",
+        title: "REPUTACIÓN VERIFICADA (UPWORK & LINKEDIN)",
+        subtitle: "Evaluaciones y respaldos auténticos de directores, abogados corporativos y fundadores de empresas en EE. UU.",
+        tabs: {
+          all: "Todas las Reseñas",
+          upwork: "Reseñas Upwork",
+          linkedin: "Recomendaciones LinkedIn",
+        },
+        marqueeHint: "Movimiento continuo • Posa el cursor sobre cualquier tarjeta para pausar y leer",
+        playBtn: "Reanudar",
+        pauseBtn: "Pausar",
+        linkedinBtn: "Perfil LinkedIn",
+        upworkBtn: "Upwork 5.0★",
+      },
+      certifications: {
+        tag: "DOCUMENTACIÓN OFICIAL & LICENCIAS",
+        title: "LICENCIAS & CERTIFICACIONES PROFESIONALES",
+        subtitle: "Acreditaciones académicas y licencias oficiales verificables. Haz clic en cualquier tarjeta para abrir el PDF.",
+        viewDoc: "Ver Documento",
+        modal: {
+          tag: "Documento de Acreditación Oficial",
+          status: "Estado:",
+          issued: "Fecha de Emisión:",
+          licenseId: "ID de Licencia:",
+          score: "Puntaje Verificado:",
+          openPdf: "Abrir PDF Oficial",
+          close: "Cerrar",
+        },
+      },
+      techStack: {
+        tag: "SISTEMAS OPERATIVOS & HERRAMIENTAS",
+        title: "ECOSISTEMA DE SOFTWARE & COPILOTOS DE IA",
+        subtitle: "Plataformas contables enterprise, entornos de desarrollo asistidos por IA y motores de automatización en operaciones diarias.",
+      },
+      footer: {
+        headline: "¿CONSTRUIMOS JUNTOS TU OPERACIÓN FINANCIERA?",
+        subtitle: "Disponible para contratos corporativos remotos en EE. UU., despliegue de automatizaciones y consultoría financiera ejecutiva.",
+        emailLabel: "CORREO ELECTRÓNICO",
+        phoneLabel: "TELÉFONO / WHATSAPP",
+        linkedinLabel: "LINKEDIN",
+        copyright: "© " + new Date().getFullYear() + " Alfredo Ferrer. Rediseñado con estética editorial refinada.",
+        top: "Volver Arriba ↑",
+        original: "Ver Versión Original",
+      },
+    },
+  }[lang];
+
+  // Testimonials data
   const linkedInCards = (linkedinRecommendations || []).map((rec: any) => ({
     id: rec.id,
     type: "linkedin",
@@ -95,1007 +371,949 @@ export default function PortfolioPage() {
       ? upworkCards
       : [...linkedInCards, ...upworkCards];
 
-  // Repeat sufficiently to guarantee no visual breaks during infinite marquee loop
   const marqueeList =
     currentCards.length < 5
       ? [...currentCards, ...currentCards, ...currentCards, ...currentCards]
       : [...currentCards, ...currentCards];
 
+  const currentExp: any = experience.find((e) => e.id === selectedExpId) || experience[0];
+
   return (
-    <div className="min-h-screen bg-[#000000] text-[#C9DBE9] selection:bg-[#1F3952] selection:text-[#C9DBE9] font-sans relative">
-      {/* Restrained Ambient Navy Lighting */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute top-[40%] right-[-10%] w-[550px] h-[550px] bg-[#0B1425]/70 rounded-full blur-[160px]" />
-        <div className="absolute top-[75%] left-[-10%] w-[650px] h-[650px] bg-[#4C718E]/10 rounded-full blur-[180px]" />
-      </div>
+    <div className={`transition-colors duration-300 ${isHybrid ? "bg-[#FFFFFF] text-neutral-800" : "bg-[#0E1013] text-neutral-200"}`}>
+      
+      {/* ======================================================== */}
+      {/* 1. HERO SECTION (Dark & Luxury, as in Reference Image)   */}
+      {/* ======================================================== */}
+      <section id="hero" className="relative w-full bg-[#0D0F12] text-white overflow-hidden border-b border-neutral-800">
+        <div className="absolute top-0 right-1/4 w-[650px] h-[650px] bg-[#C59B6D]/12 rounded-full blur-[170px] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-[450px] h-[450px] bg-neutral-900/60 rounded-full blur-[140px] pointer-events-none" />
 
-      {/* FULL-WIDTH HERO DESK BANNER (Replicating exact layout from Reference UI 2) */}
-      <section id="hero" className="relative w-full overflow-hidden bg-[#000000] border-b border-[#4C718E]/30">
-        {/* Cinematic Workspace Photography Backdrop */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/ai-hero-desk-banner.jpg"
-            alt="Alfredo Ferrer - Tech-Driven Accounting & AI Legal Intelligence Workspace"
-            fill
-            priority
-            className="object-cover object-center lg:object-right opacity-85"
-          />
-          {/* Subtle multi-stop gradient overlay for contrast */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-black/20 lg:to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/60" />
-        </div>
+        {/* Top Navbar */}
+        <header className="relative z-20 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 pt-8 pb-4 flex items-center justify-between">
+          {/* Brand Monogram */}
+          <a href="#hero" className="flex items-center group cursor-pointer" title="Alfredo Ferrer">
+            <span className="text-2xl font-extrabold tracking-widest text-white border-2 border-[#C59B6D] group-hover:bg-[#C59B6D] group-hover:text-[#0D0F12] px-3 py-1 rounded transition-colors shadow-sm">
+              AF
+            </span>
+          </a>
 
-        {/* Top Floating Navigation Bar inside Banner (as in Reference UI 2) */}
-        <header className="relative z-20 w-full pt-6 px-6 sm:px-10 lg:px-16 flex items-center justify-between">
-          <nav className="flex items-center gap-6 sm:gap-10 text-xs sm:text-sm font-medium tracking-wide">
-            <a
-              href="#hero"
-              className="text-[#8EB0C9] border-b-2 border-[#8EB0C9] pb-0.5 font-semibold transition-colors"
-            >
-              Home
-            </a>
-            <a href="#about" className="text-[#8EB0C9]/80 hover:text-[#C9DBE9] transition-colors">
-              About
-            </a>
-            <a
-              href="/docs/CV-Alfredo-Ferrer.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#8EB0C9]/80 hover:text-[#C9DBE9] transition-colors"
-            >
-              Resume
-            </a>
-            <a href="#experience" className="text-[#8EB0C9]/80 hover:text-[#C9DBE9] transition-colors">
-              Portfolio
-            </a>
-            <a href="#freelance" className="hidden sm:inline-block text-[#8EB0C9]/80 hover:text-[#C9DBE9] transition-colors">
-              Reviews
-            </a>
+          <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-xs sm:text-sm font-semibold tracking-wider uppercase text-neutral-300">
+            <a href="#specialties" className="hover:text-[#C59B6D] transition-colors">{t.nav.specialties}</a>
+            <a href="#experience" className="hover:text-[#C59B6D] transition-colors">{t.nav.experience}</a>
+            <a href="#about" className="hover:text-[#C59B6D] transition-colors">{t.nav.about}</a>
+            <a href="#testimonials" className="hover:text-[#C59B6D] transition-colors">{t.nav.testimonials}</a>
+            <a href="#certifications" className="hover:text-[#C59B6D] transition-colors">{t.nav.credentials}</a>
+            <a href="#tech-stack" className="hover:text-[#C59B6D] transition-colors">{t.nav.techStack}</a>
           </nav>
 
-          {/* Right WhatsApp Contact Pill */}
-          <a
-            href={personal.contact.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-xs sm:text-sm font-mono text-[#8EB0C9] hover:text-white transition-all py-1.5 px-3.5 rounded-full bg-black/50 hover:bg-[#0E2838] backdrop-blur-md border border-[#4C718E]/50 hover:border-emerald-500/60 shadow-sm group"
-            title="Chat with Alfredo on WhatsApp"
-          >
-            <svg className="w-3.5 h-3.5 fill-[#25D366] group-hover:scale-110 transition-transform shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.49-.4-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.07-.11-.23-.17-.48-.3" />
-            </svg>
-            <span className="text-[#C9DBE9] group-hover:text-white transition-colors">{personal.contact.phoneFormatted}</span>
-          </a>
+          <div className="flex items-center gap-3">
+            {/* Language Switcher */}
+            <div className="flex items-center bg-neutral-900 border border-neutral-700/80 rounded-lg p-0.5 font-mono text-xs">
+              <button
+                onClick={() => setLang("en")}
+                className={`px-2 py-1 rounded transition-all cursor-pointer ${
+                  lang === "en" ? "bg-[#C59B6D] text-[#0D0F12] font-bold" : "text-neutral-400 hover:text-white"
+                }`}
+                title="English"
+              >
+                EN
+              </button>
+              <button
+                onClick={() => setLang("es")}
+                className={`px-2 py-1 rounded transition-all cursor-pointer ${
+                  lang === "es" ? "bg-[#C59B6D] text-[#0D0F12] font-bold" : "text-neutral-400 hover:text-white"
+                }`}
+                title="Español"
+              >
+                ES
+              </button>
+            </div>
+
+            {/* Theme Switcher */}
+            <div className="flex items-center bg-neutral-900 border border-neutral-700/80 rounded-lg p-0.5 font-mono text-xs">
+              <button
+                onClick={() => setThemeMode(isHybrid ? "dark" : "hybrid")}
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded text-neutral-300 hover:text-white transition-all cursor-pointer"
+                title={isHybrid ? "Switch to Dark Mode" : "Switch to Light/Hybrid Mode"}
+              >
+                {isHybrid ? <Moon className="w-3.5 h-3.5 text-[#C59B6D]" /> : <Sun className="w-3.5 h-3.5 text-[#C59B6D]" />}
+                <span className="hidden sm:inline text-xs">{isHybrid ? "Dark" : "Light"}</span>
+              </button>
+            </div>
+
+            <a
+              href={personal.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider uppercase py-2.5 px-5 rounded border border-[#C59B6D]/70 text-[#C59B6D] hover:bg-[#C59B6D] hover:text-[#0D0F12] transition-all cursor-pointer"
+            >
+              <span>{t.nav.contact}</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </div>
         </header>
 
-        {/* Left-Aligned Hero Identity Section (matching Reference UI 2 typography) */}
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-10 lg:px-16 pt-10 sm:pt-14 pb-12 sm:pb-16 flex flex-col justify-center items-start text-left">
-          {/* Subtitle / Pre-Title */}
-          <span className="text-xl sm:text-2xl lg:text-3xl font-semibold tracking-[0.18em] text-[#8EB0C9] uppercase">
-            ALFREDO
-          </span>
-
-          {/* Bold Display Surname */}
-          <h1 className="text-6xl sm:text-8xl lg:text-9xl font-extrabold tracking-tight text-white leading-none mt-1">
-            FERRER
-          </h1>
-
-          {/* Role Subtitle */}
-          <p className="text-base sm:text-xl lg:text-2xl font-medium text-[#C9DBE9] tracking-wide mt-3 sm:mt-4">
-            Tech-Driven Accountant & Finance Specialist
-          </p>
-
-          <p className="text-xs sm:text-sm font-mono text-[#8EB0C9] mt-1.5">
-            AI Enthusiast • Automation First
-          </p>
-
-          {/* Executive Availability & Status Pill */}
-          <div className="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/40 border border-emerald-500/40 text-[11px] font-mono text-emerald-300 shadow-sm shadow-emerald-950/40">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0 shadow-sm shadow-emerald-400/80" />
-            <span>Available for US Remote Engagements & Advisory</span>
-          </div>
-
-          {/* Prominent Action & Social Buttons directly under name */}
-          <div className="mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
-            {/* Portfolio with GitHub logo */}
-            <a
-              href={personal.contact.github || "https://github.com/alfredojfp"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3 rounded-full border border-[#4C718E] bg-[#1F3952] hover:bg-[#284969] text-xs sm:text-sm font-semibold tracking-wider uppercase text-white transition-all transform hover:scale-105 shadow-lg shadow-black/60 flex items-center gap-2.5 group"
-            >
-              <svg className="w-4 h-4 sm:w-5 sm:h-5 fill-current text-[#C9DBE9] group-hover:text-white transition-colors" viewBox="0 0 24 24" aria-hidden="true">
-                <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-              </svg>
-              <span>Portfolio</span>
-            </a>
-
-            {/* LinkedIn */}
-            <a
-              href={personal.contact.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3 rounded-full border border-[#4C718E]/60 bg-[#0B1425]/90 hover:bg-[#1F3952] text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#C9DBE9] hover:text-white transition-all transform hover:scale-105 shadow-lg shadow-black/60 flex items-center gap-2.5 group"
-            >
-              <svg className="w-4 h-4 sm:w-5 sm:h-5 fill-current text-[#8EB0C9] group-hover:text-[#C9DBE9] transition-colors" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c.97 0 1.76-.79 1.76-1.76a1.76 1.76 0 0 0-1.76-1.76 1.76 1.76 0 0 0-1.76 1.76c0 .97.79 1.76 1.76 1.76m1.39 9.74v-8.37H5.07v8.37h2.78z" />
-              </svg>
-              <span>LinkedIn</span>
-            </a>
-
-            {/* Email */}
-            <a
-              href={`mailto:${personal.contact.email}`}
-              className="px-6 py-3 rounded-full border border-[#4C718E]/60 bg-[#0B1425]/90 hover:bg-[#1F3952] text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#C9DBE9] hover:text-white transition-all transform hover:scale-105 shadow-lg shadow-black/60 flex items-center gap-2.5 group"
-            >
-              <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-[#8EB0C9] group-hover:text-[#C9DBE9] transition-colors" />
-              <span>Email</span>
-            </a>
-
-            {/* Upwork Profile */}
-            <a
-              href={personal.contact.upwork}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3 rounded-full border border-[#4C718E]/60 bg-[#0B1425]/90 hover:bg-[#1F3952] text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#C9DBE9] hover:text-white transition-all transform hover:scale-105 shadow-lg shadow-black/60 flex items-center gap-2 group"
-            >
-              <Star className="w-4 h-4 fill-amber-300 text-amber-300" />
-              <span className="font-mono">Upwork 5.0</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content Sections */}
-      <main className="relative z-10 bg-[#000000]">
-        {/* ABOUT & ACADEMIC QUALIFICATIONS */}
-        <section id="about" className="py-16 sm:py-20 bg-[#000000] relative overflow-hidden">
-          {/* Subtle Diffused Ambient Glow (Theme-matched to Hero Banner) */}
-          <div className="absolute inset-0 pointer-events-none select-none -z-0">
-            {/* Primary soft slate-navy ambient light pool behind About typography */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/4 w-[850px] sm:w-[1200px] h-[550px] bg-[radial-gradient(ellipse_at_center,_rgba(31,57,82,0.22)_0%,_rgba(11,20,37,0.14)_45%,_transparent_75%)] blur-[90px]" />
-            {/* Secondary ultra-subtle steel-blue atmospheric highlight on the left accent */}
-            <div className="absolute top-1/4 left-1/6 w-[400px] sm:w-[500px] h-[350px] bg-[#4C718E]/10 rounded-full blur-[140px]" />
-          </div>
-
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            {/* Asymmetric Split Layout (1/3 Left, 2/3 Right) - Pure Typography, No Cards */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
-              {/* Left Column (1/3): Section Header & Identity */}
-              <div className="lg:col-span-4">
-                <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight uppercase bg-gradient-to-r from-white via-[#E2ECF5] to-[#8EB0C9] bg-clip-text text-transparent">
-                  ABOUT
-                </h2>
-                <div className="w-12 h-1 bg-[#4C718E] mt-3 mb-4" />
-
-                <p className="text-sm font-semibold text-white tracking-wide">
-                  Tech-Driven Accountant & Finance Specialist
-                </p>
-                <p className="text-xs font-mono text-[#8EB0C9] mt-1">
-                  Bilingual CPA & Attorney at Law
-                </p>
-
-                <div className="mt-6 pt-5 border-t border-[#4C718E]/25 space-y-2 font-mono text-xs">
-                  <p className="text-[#8EB0C9] flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#8EB0C9]/70 shrink-0" />
-                    <span>9+ Years Professional Experience</span>
-                  </p>
-                  <p className="text-emerald-400/95 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0 shadow-sm shadow-emerald-400/50" />
-                    <span>Full-Cycle US GAAP & QBO</span>
-                  </p>
-                  <p className="text-sky-400 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0 shadow-sm shadow-sky-400/50" />
-                    <span>AI & Workflow Automation</span>
-                  </p>
-                </div>
+        {/* Hero Identity Main Grid */}
+        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 pt-12 pb-20 sm:pb-28">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            {/* Left Content Column */}
+            <div className="lg:col-span-7 text-left">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-900/90 border border-[#C59B6D]/40 text-xs sm:text-sm font-mono text-[#C59B6D] uppercase mb-5">
+                <span className="w-2 h-2 rounded-full bg-[#C59B6D] animate-pulse" />
+                <span>{t.hero.badge}</span>
               </div>
 
-              {/* Right Column (2/3): Full Original Text with Optimal Reading Width */}
-              <div className="lg:col-span-8">
-                <p className="text-sm sm:text-base text-[#C9DBE9]/95 leading-relaxed sm:leading-loose text-justify font-sans">
-                  {personal.about.summary}
-                </p>
-              </div>
-            </div>
+              {/* Increased font size for title (+2pt) */}
+              <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight text-white leading-none uppercase">
+                {t.hero.title}
+              </h1>
 
-            {/* Bottom Section: Dual Academic Qualifications & Post-Graduate Finance (placed below About) */}
-            <div className="mt-16 pt-12 border-t border-[#4C718E]/25">
-              <div className="mb-6">
-                <h3 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5">
-                  <GraduationCap className="w-5 h-5 text-[#8EB0C9]" />
-                  <span>Dual Academic Qualifications & Post-Graduate Finance</span>
-                </h3>
+              {/* Increased font size for subtitle (+2pt) */}
+              <div className="mt-5 text-xl sm:text-2xl font-semibold text-[#C59B6D] tracking-wide">
+                {t.hero.subtitle}
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {education.map((edu, idx) => (
-                  <div
-                    key={idx}
-                    className="tech-card p-5 rounded-2xl glow-card-hover border-l-4 border-l-[#4C718E] bg-[#0B1425]/80 flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-start justify-between gap-2 mb-2">
-                        <h4 className="text-sm font-bold text-white leading-snug">{edu.degree}</h4>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#1F3952] border border-[#4C718E]/60 text-[#8EB0C9] shrink-0">
-                          {edu.period}
-                        </span>
-                      </div>
-                      <p className="text-xs font-mono text-[#8EB0C9]">
-                        {edu.institution} • {edu.location}
-                      </p>
-                      <p className="text-xs text-[#6B88A2] mt-2.5 leading-relaxed">
-                        {edu.description}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              {/* Accent horizontal divider line from Reference Image */}
+              <div className="w-20 h-[3px] bg-[#C59B6D] my-6" />
 
-              {/* Verified Language Badge */}
-              <div className="mt-4 p-4 rounded-xl bg-[#0B1425] border border-[#4C718E]/50 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-[#1F3952] border border-[#4C718E] flex items-center justify-center font-mono font-bold text-xs text-[#C9DBE9] shrink-0">
-                  C1
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-white">
-                    Bilingual Executive Communication
-                  </p>
-                  <p className="text-[11px] text-[#8EB0C9] font-mono">
-                    English (C1 Advanced - EF SET Verified) & Spanish (Native)
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* CERTIFICATIONS & CREDENTIALS (Modular Badges + Modal PDF Viewer) */}
-        <section id="certifications" className="py-20 bg-[#000000] border-b border-[#4C718E]/30 relative">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto mb-12">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B1425] border border-[#4C718E]/60 text-xs font-mono text-[#8EB0C9] mb-3">
-                <Award className="w-3.5 h-3.5" />
-                <span>Verified Documentation</span>
-              </div>
-              <h2 className="text-2xl sm:text-4xl font-bold bg-gradient-to-r from-white via-[#E2ECF5] to-[#C9DBE9] bg-clip-text text-transparent">
-                Licenses, Badges &{" "}
-                <span className="font-serif italic font-normal text-[#8EB0C9]">
-                  Certifications
-                </span>
-              </h2>
-              <p className="text-xs sm:text-sm text-[#8EB0C9] mt-2">
-                Official licensing, professional badges, and verified accounting platform credentials.
+              {/* Body text with higher readability */}
+              <p className="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl font-light">
+                {t.hero.headline}
               </p>
-            </div>
 
-            {/* Certifications Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {certifications.map((cert, idx) => (
-                <div
-                  key={idx}
-                  onClick={() => setActiveCertModal(cert)}
-                  className="tech-card p-5 rounded-2xl glow-card-hover cursor-pointer flex flex-col justify-between group border border-[#4C718E]/50 hover:border-[#8EB0C9]/60 transition-all bg-[#0B1425]/85"
-                >
-                  <div>
-                    {/* Badge Pill with Semantic Accent */}
-                    <div className="flex items-center justify-between mb-3">
-                      {(() => {
-                        const isFinance = cert.name.toLowerCase().includes("cpa") || cert.name.toLowerCase().includes("bookkeeping") || cert.badge.toLowerCase().includes("license");
-                        const isLanguage = cert.name.toLowerCase().includes("english") || cert.badge.toLowerCase().includes("fluent") || cert.badge.toLowerCase().includes("bilingual");
-
-                        const badgeStyle = isFinance
-                          ? "bg-emerald-950/60 text-emerald-300 border-emerald-500/40"
-                          : isLanguage
-                          ? "bg-sky-950/60 text-sky-300 border-sky-500/40"
-                          : "bg-[#1F3952] text-white border-[#4C718E]/60";
-
-                        return (
-                          <span className={`text-[9px] font-mono font-bold tracking-wider px-2 py-0.5 rounded border ${badgeStyle}`}>
-                            {cert.badge}
-                          </span>
-                        );
-                      })()}
-                      <Eye className="w-3.5 h-3.5 text-[#6B88A2] group-hover:text-white transition-colors" />
-                    </div>
-
-                    <h3 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#C9DBE9] transition-colors leading-snug">
-                      {cert.name}
-                    </h3>
-                    <p className="text-xs text-[#8EB0C9] mt-1">{cert.issuer}</p>
-
-                    {cert.credentialId && (
-                      <p className="text-[10px] font-mono text-[#6B88A2] mt-2.5">
-                        License: <span className="text-[#8EB0C9]">{cert.credentialId}</span>
-                      </p>
-                    )}
-                    {cert.score && (
-                      <p className="text-[10px] font-mono text-[#6B88A2] mt-2.5">
-                        Score: <span className="text-[#8EB0C9]">{cert.score}</span>
-                      </p>
-                    )}
-                  </div>
+              {/* Metrics Pills */}
+              <div className="mt-7 flex flex-wrap gap-3 font-mono text-xs sm:text-sm">
+                <div className="px-3.5 py-2 rounded bg-neutral-900/80 border border-neutral-800 text-neutral-200 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-[#C59B6D]" />
+                  <span>{t.hero.stats.experience}</span>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* WORK EXPERIENCE (Interactive Vertical Timeline from Reference UI 2) */}
-        <section id="experience" className="py-20 bg-[#000000] border-b border-[#4C718E]/30 relative">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B1425] border border-[#4C718E]/60 text-xs font-mono text-[#8EB0C9] mb-3">
-                <Briefcase className="w-3.5 h-3.5" />
-                <span>Verified Career Record</span>
-              </div>
-              <h2 className="text-2xl sm:text-4xl font-bold bg-gradient-to-r from-white via-[#E2ECF5] to-[#C9DBE9] bg-clip-text text-transparent">
-                Professional Work{" "}
-                <span className="font-serif italic font-normal text-[#8EB0C9]">
-                  Experience & Track Record
-                </span>
-              </h2>
-              <p className="text-xs sm:text-sm text-[#8EB0C9] mt-2">
-                Click on any milestone to view granular achievements, job costing metrics, and technology stacks.
-              </p>
-            </div>
-
-            {/* Vertical Timeline Structure */}
-            <div className="relative max-w-6xl mx-auto">
-              {/* Central connecting vertical line */}
-              <div className="absolute left-4 sm:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#4C718E] via-[#1F3952] to-transparent sm:-translate-x-1/2" />
-
-              <div className="space-y-10">
-                {experience.map((exp, idx) => {
-                  const isEven = idx % 2 === 0;
-                  const isSelected = selectedExpId === exp.id;
-                  const aiInnovations = (exp as any).aiInnovations as string[] | undefined;
-
-                  return (
-                    <div
-                      key={exp.id}
-                      className={`relative flex flex-col sm:flex-row items-start sm:justify-between ${
-                        isEven ? "sm:flex-row-reverse" : ""
-                      } group`}
-                    >
-                      {/* Timeline Node Pin */}
-                      <div className="absolute left-4 sm:left-1/2 top-6 -translate-x-1/2 w-7 h-7 rounded-full bg-black border-2 border-[#8EB0C9] z-20 flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
-                        <div
-                          className={`w-2.5 h-2.5 rounded-full transition-colors ${
-                            isSelected ? "bg-white" : "bg-[#1F3952] group-hover:bg-[#4C718E]"
-                          }`}
-                        />
-                      </div>
-
-                      {/* Timeline Primary Card */}
-                      <div className="w-full sm:w-[calc(50%-36px)] pl-12 sm:pl-0 relative">
-                        {/* Desktop connector line to node pin */}
-                        <div
-                          className={`hidden sm:block absolute top-[38px] w-[36px] h-[1.5px] bg-[#4C718E]/60 z-10 pointer-events-none ${
-                            isEven ? "left-[-36px]" : "right-[-36px]"
-                          }`}
-                        />
-                        <div
-                          onClick={() => setSelectedExpId(exp.id)}
-                          className={`tech-card p-6 rounded-2xl cursor-pointer glow-card-hover transition-all text-left bg-[#0B1425]/85 ${
-                            isSelected
-                              ? "border-[#8EB0C9]/80 shadow-xl shadow-black bg-[#101E33]"
-                              : "hover:border-[#4C718E]"
-                          }`}
-                        >
-                          {/* Period & Location header */}
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-[#1F3952] text-[#C9DBE9] border border-[#4C718E]/60">
-                              {exp.period}
-                            </span>
-                            <span className="text-[10px] font-mono text-[#6B88A2]">{exp.location}</span>
-                          </div>
-
-                          <h3 className="text-base font-bold text-white mt-2 group-hover:text-[#C9DBE9] transition-colors">
-                            {exp.role}
-                          </h3>
-                          <h4 className="text-xs font-semibold text-[#8EB0C9] flex items-center gap-1.5 mt-0.5">
-                            <span className="font-serif italic text-sm">{exp.company}</span>
-                            <span className="text-[10px] font-mono text-[#6B88A2]">({exp.type})</span>
-                          </h4>
-
-                          {/* Achievements Accordion */}
-                          <div className="mt-4 pt-3 border-t border-[#4C718E]/30">
-                            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8EB0C9] mb-2 flex items-center justify-between">
-                              <span>Key Deliverables</span>
-                              <ChevronRight
-                                className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                                  isSelected ? "rotate-90 text-[#8EB0C9]" : "text-[#6B88A2]"
-                                }`}
-                              />
-                            </p>
-
-                            <ul className="space-y-1.5 mt-2">
-                              {exp.achievements
-                                .slice(0, isSelected ? undefined : 2)
-                                .map((ach, aIdx) => (
-                                  <li
-                                    key={aIdx}
-                                    className="text-xs text-[#C9DBE9]/90 flex items-start gap-2 leading-relaxed"
-                                  >
-                                    <span className="w-1.5 h-1.5 rounded-full bg-[#4C718E] mt-1.5 shrink-0" />
-                                    <span>{ach}</span>
-                                  </li>
-                                ))}
-                            </ul>
-
-                            {!isSelected && exp.achievements.length > 2 && (
-                              <button
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setSelectedExpId(exp.id);
-                                }}
-                                className="mt-2 text-[10px] font-mono font-semibold text-[#8EB0C9] hover:text-white flex items-center gap-1"
-                              >
-                                <span>+{exp.achievements.length - 2} more achievements</span>
-                              </button>
-                            )}
-                          </div>
-
-                          {/* Tags */}
-                          <div className="mt-4 flex flex-wrap gap-1.5">
-                            {exp.tags.map((tag, tIdx) => (
-                              <span
-                                key={tIdx}
-                                className="text-[9px] font-mono px-2 py-0.5 rounded bg-black border border-[#4C718E]/50 text-[#8EB0C9]"
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Opposite Side: AI & Automations Thought Card */}
-                      <div className="w-full sm:w-[calc(50%-36px)] pl-12 sm:pl-0 mt-3 sm:mt-0 relative">
-                        {aiInnovations && aiInnovations.length > 0 ? (
-                          (() => {
-                            const isAiExpanded = expandedAiExpIds[exp.id] || false;
-
-                            return (
-                              <>
-                                {/* Desktop Circuit Branch Connector Line */}
-                                <div
-                                  className={`hidden sm:flex items-center absolute top-[38px] w-[36px] z-10 pointer-events-none ${
-                                    isEven ? "right-[-36px] flex-row-reverse" : "left-[-36px] flex-row"
-                                  }`}
-                                >
-                                  <div className="w-full border-t border-dashed border-[#4C718E]/70" />
-                                  <div className="w-1.5 h-1.5 rounded-full bg-[#8EB0C9] shrink-0 shadow-sm shadow-[#8EB0C9]/40" />
-                                </div>
-
-                                {/* Mobile connector branch */}
-                                <div className="sm:hidden absolute left-4 top-7 w-8 border-t border-dashed border-[#4C718E]/60 pointer-events-none z-10" />
-
-                                <div
-                                  onClick={() => toggleAiExp(exp.id)}
-                                  className={`rounded-2xl border border-dashed transition-all duration-300 cursor-pointer text-left shadow-md shadow-black/40 backdrop-blur-sm group/card ${
-                                    isAiExpanded
-                                      ? "p-5 sm:p-6 border-sky-500/60 bg-[#0B1425]/95 shadow-sky-950/20"
-                                      : "p-3.5 sm:p-4 border-[#4C718E]/50 bg-[#08101E]/60 hover:border-sky-500/50 hover:bg-[#0B1425]/85 hover:scale-[1.01]"
-                                  }`}
-                                >
-                                {/* Top Bar / Header (Always Visible) */}
-                                <div
-                                  className={`flex items-center justify-between transition-colors ${
-                                    isAiExpanded ? "pb-3 mb-3 border-b border-sky-500/20" : ""
-                                  }`}
-                                >
-                                  <div className="flex items-center gap-2.5">
-                                    <div className="w-7 h-7 rounded-lg bg-sky-950/50 border border-sky-500/40 flex items-center justify-center shrink-0 shadow-sm group-hover/card:border-sky-400/80 transition-colors">
-                                      <Sparkles className="w-3.5 h-3.5 text-sky-400" />
-                                    </div>
-                                    <div>
-                                      <span className="text-[11px] font-mono uppercase tracking-wider font-semibold text-sky-300 group-hover/card:text-white transition-colors block">
-                                        AI & Automation Contributions
-                                      </span>
-                                      {!isAiExpanded && (
-                                        <span className="text-[10px] text-[#6B88A2] font-mono block">
-                                          Click to view implementations
-                                        </span>
-                                      )}
-                                    </div>
-                                  </div>
-
-                                  <div className="flex items-center gap-2 shrink-0">
-                                    <span className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-sky-950/70 border border-sky-500/40 text-sky-300 font-semibold">
-                                      {aiInnovations.length} Workflows
-                                    </span>
-                                    <div className="w-6 h-6 rounded-full bg-sky-950/50 border border-sky-500/30 flex items-center justify-center text-sky-300 group-hover/card:text-white group-hover/card:border-sky-400/60 transition-colors">
-                                      <ChevronDown
-                                        className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                                          isAiExpanded ? "rotate-180 text-white" : ""
-                                        }`}
-                                      />
-                                    </div>
-                                  </div>
-                                </div>
-
-                                {/* Expanded Content (Shown only when isAiExpanded is true) */}
-                                {isAiExpanded && (
-                                  <div
-                                    className="mt-3 space-y-2.5"
-                                    onClick={(e) => e.stopPropagation()}
-                                  >
-                                    <ul className="space-y-2.5">
-                                      {aiInnovations.map((item: any, iIdx: number) => {
-                                        const isObj = typeof item === "object" && item !== null;
-                                        const title = isObj ? item.title : null;
-                                        const tag = isObj ? item.tag : null;
-                                        const full = isObj ? item.full : item;
-
-                                        return (
-                                          <li
-                                            key={iIdx}
-                                            className="p-3 rounded-xl bg-[#0B1425]/70 border border-[#4C718E]/30 hover:border-sky-500/40 hover:bg-[#101E33]/80 transition-all text-left"
-                                          >
-                                            <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1">
-                                              {title && (
-                                                <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
-                                                  <span className="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0 shadow-sm shadow-sky-400/50" />
-                                                  <span>{title}</span>
-                                                </h5>
-                                              )}
-                                              {tag && (
-                                                <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-sky-950/60 text-sky-300 border border-sky-500/30">
-                                                  {tag}
-                                                </span>
-                                              )}
-                                            </div>
-                                            <p className="text-[11px] text-[#C9DBE9]/90 leading-relaxed text-justify">
-                                              {full}
-                                            </p>
-                                          </li>
-                                        );
-                                      })}
-                                    </ul>
-
-                                    <div className="pt-2 flex justify-end">
-                                      <button
-                                        type="button"
-                                        onClick={() => toggleAiExp(exp.id)}
-                                        className="text-[10px] font-mono text-[#8EB0C9] hover:text-white flex items-center gap-1 transition-colors"
-                                      >
-                                        <span>Collapse view</span>
-                                        <ChevronDown className="w-3 h-3 rotate-180" />
-                                      </button>
-                                    </div>
-                                  </div>
-                                )}
-                              </div>
-                              </>
-                            );
-                          })()
-                        ) : null}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* AS A FREELANCER: UPWORK & LINKEDIN REVIEWS */}
-        <section id="freelance" className="py-20 bg-[#000000] border-b border-[#4C718E]/30 relative">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-              <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B1425] border border-[#4C718E]/60 text-xs font-mono text-[#8EB0C9] mb-3">
-                  <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
-                  <span>Verified Social Proof & Endorsements</span>
+                <div className="px-3.5 py-2 rounded bg-neutral-900/80 border border-neutral-800 text-neutral-200 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                  <span>{t.hero.stats.gaap}</span>
                 </div>
-                <h2 className="text-2xl sm:text-4xl font-bold bg-gradient-to-r from-white via-[#E2ECF5] to-[#C9DBE9] bg-clip-text text-transparent">
-                  Client Testimonials &{" "}
-                  <span className="font-serif italic font-normal text-[#8EB0C9]">
-                    Recommendations
-                  </span>
-                </h2>
-                <p className="text-xs sm:text-sm text-[#8EB0C9] mt-2">
-                  Verified endorsements and evaluations from direct managers, corporate attorneys, Web3 founders, and enterprise teams.
-                </p>
+                <div className="px-3.5 py-2 rounded bg-neutral-900/80 border border-neutral-800 text-neutral-200 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-amber-400" />
+                  <span>{t.hero.stats.upwork}</span>
+                </div>
+                <div className="px-3.5 py-2 rounded bg-neutral-900/80 border border-neutral-800 text-neutral-200 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-sky-400" />
+                  <span>{t.hero.stats.english}</span>
+                </div>
               </div>
 
-              {/* Profile links */}
-              <div className="flex flex-wrap items-center gap-2.5 self-start md:self-auto">
+              {/* Action Buttons styled exactly on a single line */}
+              <div className="mt-9 flex flex-nowrap items-center gap-3 sm:gap-4 overflow-x-auto sm:overflow-visible pb-2 sm:pb-0">
                 <a
-                  href={personal.contact.linkedin}
+                  href={personal.contact.github || "https://github.com/alfredojfp"}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl tech-card hover:border-[#8EB0C9]/70 text-xs font-mono text-white transition-all bg-[#0B1425]"
+                  className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#C59B6D] hover:bg-[#B88E5D] text-[#0D0F12] font-extrabold text-xs sm:text-sm tracking-wider uppercase rounded shadow-lg shadow-black/40 transition-all flex items-center gap-2 whitespace-nowrap shrink-0 group cursor-pointer"
                 >
-                  <svg className="w-3.5 h-3.5 fill-[#0A66C2]" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c.97 0 1.76-.79 1.76-1.76a1.76 1.76 0 0 0-1.76-1.76 1.76 1.76 0 0 0-1.76 1.76c0 .97.79 1.76 1.76 1.76m1.39 9.74v-8.37H5.07v8.37h2.78z" />
+                  <svg className="w-4 h-4 sm:w-5 sm:h-5 fill-current text-[#0D0F12]" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
                   </svg>
-                  <span>LinkedIn Profile</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-[#8EB0C9]" />
+                  <span>{t.hero.buttons.github}</span>
+                </a>
+
+                <a
+                  href="/docs/CV-Alfredo-Ferrer.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 sm:px-6 py-3.5 sm:py-4 border border-white/30 hover:border-[#C59B6D] text-white hover:text-[#C59B6D] font-bold text-xs sm:text-sm tracking-wider uppercase rounded transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <FileText className="w-4 h-4" />
+                  <span>{t.hero.buttons.resume}</span>
                 </a>
 
                 <a
                   href={personal.contact.upwork}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl tech-card hover:border-[#8EB0C9]/70 text-xs font-mono text-white transition-all bg-[#0B1425]"
+                  className="px-4 sm:px-6 py-3.5 sm:py-4 bg-neutral-900/90 border border-neutral-800 hover:border-amber-400 text-xs sm:text-sm font-mono text-amber-300 rounded flex items-center gap-2 transition-all whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
-                  <span>Upwork 5.0★</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-[#8EB0C9]" />
+                  <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
+                  <span>{t.hero.buttons.upwork}</span>
                 </a>
               </div>
             </div>
 
-            {/* Segmented Filter Tabs */}
-            <div className="flex flex-wrap items-center gap-2 mb-8 border-b border-[#4C718E]/30 pb-4">
-              <button
-                onClick={() => setTestimonialTab("all")}
-                className={`px-4 py-1.5 rounded-full text-xs font-mono font-semibold transition-all flex items-center gap-2 ${
-                  testimonialTab === "all"
-                    ? "bg-[#1F3952] text-white border border-[#8EB0C9] shadow-md shadow-black"
-                    : "bg-[#0B1425] text-[#8EB0C9] border border-[#4C718E]/50 hover:border-[#8EB0C9]/60 hover:text-white"
-                }`}
-              >
-                <span>All Endorsements</span>
-                <span className="px-1.5 py-0.2 rounded-full bg-black/60 text-[10px] text-[#C9DBE9]">
-                  {(freelanceTestimonials?.length || 0) + (linkedinRecommendations?.length || 0)}
-                </span>
-              </button>
-
-              <button
-                onClick={() => setTestimonialTab("linkedin")}
-                className={`px-4 py-1.5 rounded-full text-xs font-mono font-semibold transition-all flex items-center gap-2 ${
-                  testimonialTab === "linkedin"
-                    ? "bg-[#0A66C2]/25 text-white border border-[#0A66C2]/80 shadow-md shadow-black"
-                    : "bg-[#0B1425] text-[#8EB0C9] border border-[#4C718E]/50 hover:border-[#0A66C2]/70 hover:text-white"
-                }`}
-              >
-                <svg className="w-3 h-3 fill-current text-[#0A66C2]" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c.97 0 1.76-.79 1.76-1.76a1.76 1.76 0 0 0-1.76-1.76 1.76 1.76 0 0 0-1.76 1.76c0 .97.79 1.76 1.76 1.76m1.39 9.74v-8.37H5.07v8.37h2.78z" />
-                </svg>
-                <span>LinkedIn Recommendations</span>
-                <span className="px-1.5 py-0.2 rounded-full bg-black/60 text-[10px] text-[#C9DBE9]">
-                  {linkedinRecommendations?.length || 0}
-                </span>
-              </button>
-
-              <button
-                onClick={() => setTestimonialTab("upwork")}
-                className={`px-4 py-1.5 rounded-full text-xs font-mono font-semibold transition-all flex items-center gap-2 ${
-                  testimonialTab === "upwork"
-                    ? "bg-emerald-950/70 text-emerald-300 border border-emerald-500/70 shadow-md shadow-black"
-                    : "bg-[#0B1425] text-[#8EB0C9] border border-[#4C718E]/50 hover:border-emerald-500/60 hover:text-white"
-                }`}
-              >
-                <Star className="w-3 h-3 fill-amber-300 text-amber-300" />
-                <span>Upwork Client Reviews</span>
-                <span className="px-1.5 py-0.2 rounded-full bg-black/60 text-[10px] text-[#C9DBE9]">
-                  {freelanceTestimonials?.length || 0}
-                </span>
-              </button>
-            </div>
-
-            {/* Status indicator hint & Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div className="flex items-center gap-2 text-[10px] font-mono text-[#8EB0C9]">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Continuous motion • Hover over any card to pause and read</span>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <button
-                  onClick={() => setIsMarqueePaused(!isMarqueePaused)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0B1425] border border-[#4C718E]/50 text-[10px] font-mono text-[#8EB0C9] hover:border-[#8EB0C9] hover:text-white transition-all shadow-sm cursor-pointer"
-                  title={isMarqueePaused ? "Reanudar desplazamiento" : "Pausar desplazamiento"}
-                >
-                  {isMarqueePaused ? (
-                    <>
-                      <Play className="w-2.5 h-2.5 fill-current text-emerald-400" />
-                      <span>Reanudar</span>
-                    </>
-                  ) : (
-                    <>
-                      <Pause className="w-2.5 h-2.5 fill-current text-amber-400" />
-                      <span>Pausar</span>
-                    </>
-                  )}
-                </button>
-                <span className="text-[10px] font-mono text-[#6B88A2]">
-                  Showing {currentCards.length} verified endorsements
-                </span>
+            {/* Right Desk Photography / Portrait Card Column */}
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <div className="relative w-full max-w-md aspect-[4/5] rounded-xl overflow-hidden border border-neutral-800 shadow-2xl bg-gradient-to-b from-neutral-800/60 to-neutral-950 group">
+                <Image
+                  src="/ai-hero-desk-banner.jpg"
+                  alt="Alfredo Ferrer - CPA & Legal Specialist Workspace"
+                  fill
+                  priority
+                  className="object-cover object-center opacity-85 group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0D0F12] via-transparent to-transparent" />
+                
+                <div className="absolute bottom-6 left-6 right-6 p-4 sm:p-5 rounded-lg bg-[#0D0F12]/92 backdrop-blur-md border border-[#C59B6D]/30 flex items-center justify-between">
+                  <div>
+                    <div className="text-xs sm:text-sm font-bold text-white tracking-wider uppercase">
+                      {t.hero.cardBadge.title}
+                    </div>
+                    <div className="text-xs text-[#C59B6D] font-mono mt-0.5">
+                      {t.hero.cardBadge.subtitle}
+                    </div>
+                  </div>
+                  <div className="w-9 h-9 rounded-full bg-[#C59B6D]/20 border border-[#C59B6D] flex items-center justify-center text-[#C59B6D]">
+                    <CheckCircle2 className="w-5 h-5" />
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Continuous Marquee Carousel Track */}
-            <div className="relative w-full overflow-hidden py-4 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8">
-              {/* Soft Edge Fade Overlays */}
-              <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-28 bg-gradient-to-r from-black via-black/90 to-transparent z-20 pointer-events-none" />
-              <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-28 bg-gradient-to-l from-black via-black/90 to-transparent z-20 pointer-events-none" />
+          </div>
+        </div>
+      </section>
 
-              {/* Scrolling Track with Pause on Hover */}
-              <div
-                key={testimonialTab}
-                style={{ animationPlayState: isMarqueePaused ? "paused" : undefined }}
-                className="animate-marquee-slow flex items-stretch gap-5"
-              >
-                {marqueeList.map((item: any, idx: number) => {
-                  const isLinkedIn = item.type === "linkedin";
+      {/* ======================================================== */}
+      {/* 2. SECTION: ABOUT ME (Warm, Conversational & Engaging)    */}
+      {/* ======================================================== */}
+      <section
+        id="about"
+        className={`py-16 sm:py-20 border-b transition-colors ${
+          isHybrid ? "bg-[#FAF9F6] border-neutral-200" : "bg-[#111317] border-neutral-800"
+        }`}
+      >
+        <div className="max-w-4xl mx-auto px-6 sm:px-10 text-center">
+          <span className={`text-sm sm:text-base font-bold tracking-[0.25em] uppercase ${isHybrid ? "text-neutral-900" : "text-white"}`}>
+            {t.aboutIntro.tag}
+          </span>
+          <div className="w-14 h-0.5 bg-[#C59B6D] mx-auto mt-2.5 mb-6" />
 
-                  return (
-                    <div
-                      key={`${item.id}-${idx}`}
-                      className="w-[320px] sm:w-[400px] shrink-0 p-6 rounded-2xl flex flex-col justify-between glow-card-hover border border-[#4C718E]/40 bg-[#0B1425]/85 hover:border-[#8EB0C9]/80 group transition-all text-left select-none shadow-lg shadow-black/50"
-                    >
-                      <div>
-                        {/* Header: Monogram Avatar + Info + Platform Pill */}
-                        <div className="flex items-start justify-between gap-3 mb-4">
-                          <div className="flex items-center gap-3">
-                            <div
-                              className={`w-10 h-10 rounded-full bg-[#101E33] border flex items-center justify-center font-mono font-bold text-xs shrink-0 shadow-sm transition-colors ${
-                                isLinkedIn
-                                  ? "border-[#4C718E]/70 text-[#8EB0C9] group-hover:border-[#8EB0C9] group-hover:text-white"
-                                  : "border-emerald-500/40 text-emerald-300"
-                              }`}
-                            >
-                              {item.initials}
-                            </div>
-                            <div>
-                              <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#C9DBE9] transition-colors leading-tight">
-                                {item.author}
-                              </h4>
-                              <p className="text-[10px] text-[#8EB0C9] font-medium leading-tight mt-0.5 line-clamp-1">
-                                {item.role}
-                              </p>
-                              {isLinkedIn ? (
-                                <p className="text-[9px] font-mono text-[#6B88A2] mt-0.5">
-                                  {item.date} • {item.relationship}
-                                </p>
-                              ) : (
-                                <div className="flex items-center gap-1 mt-1">
-                                  {[...Array(5)].map((_, i) => (
-                                    <Star key={i} className="w-3 h-3 fill-amber-300 text-amber-300" />
-                                  ))}
-                                  <span className="text-[10px] font-mono text-[#6B88A2] ml-1.5">
-                                    {item.date}
-                                  </span>
-                                </div>
-                              )}
-                            </div>
-                          </div>
+          <h2 className={`text-2xl sm:text-4xl font-extrabold tracking-tight ${isHybrid ? "text-neutral-900" : "text-white"}`}>
+            {t.aboutIntro.title}
+          </h2>
 
-                          {isLinkedIn ? (
-                            <span className="text-[9px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#0A66C2]/15 border border-[#0A66C2]/40 text-[#8EB0C9] flex items-center gap-1 shrink-0">
-                              <svg className="w-2.5 h-2.5 fill-[#0A66C2]" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c.97 0 1.76-.79 1.76-1.76a1.76 1.76 0 0 0-1.76-1.76 1.76 1.76 0 0 0-1.76 1.76c0 .97.79 1.76 1.76 1.76m1.39 9.74v-8.37H5.07v8.37h2.78z" />
-                              </svg>
-                              <span>LinkedIn</span>
-                            </span>
-                          ) : (
-                            <span className="text-[9px] font-mono font-semibold px-2 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 shrink-0">
-                              Upwork 5.0★
-                            </span>
-                          )}
-                        </div>
+          <p className={`mt-6 text-base sm:text-lg leading-relaxed sm:leading-loose font-normal max-w-3xl mx-auto ${isHybrid ? "text-neutral-700" : "text-neutral-300"}`}>
+            {t.aboutIntro.body}
+          </p>
 
-                        {!isLinkedIn && item.title && (
-                          <h5 className="text-xs font-semibold text-white mb-2 leading-snug">
-                            &ldquo;{item.title}&rdquo;
-                          </h5>
-                        )}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4 font-mono text-xs sm:text-sm">
+            <span className={`px-4 py-2 rounded-full border ${isHybrid ? "bg-white border-neutral-200 text-neutral-700 shadow-xs" : "bg-neutral-900 border-neutral-800 text-neutral-300"}`}>
+              {t.aboutIntro.pills[0]}
+            </span>
+            <span className={`px-4 py-2 rounded-full border ${isHybrid ? "bg-white border-neutral-200 text-neutral-700 shadow-xs" : "bg-neutral-900 border-neutral-800 text-neutral-300"}`}>
+              {t.aboutIntro.pills[1]}
+            </span>
+            <span className={`px-4 py-2 rounded-full border ${isHybrid ? "bg-white border-neutral-200 text-neutral-700 shadow-xs" : "bg-neutral-900 border-neutral-800 text-neutral-300"}`}>
+              {t.aboutIntro.pills[2]}
+            </span>
+          </div>
+        </div>
+      </section>
 
-                        <p className="text-xs text-[#C9DBE9]/95 leading-relaxed font-sans text-justify italic">
-                          &ldquo;{item.quote}&rdquo;
-                        </p>
+      {/* ======================================================== */}
+      {/* 3. SECTION: ÁREAS DE ESPECIALIDAD (Clean 4 Columns)      */}
+      {/* WITH PROCESS AUTOMATION (NO QUICKBOOKS MENTION)          */}
+      {/* ======================================================== */}
+      <section id="specialties" className={`py-20 border-b ${isHybrid ? "bg-white border-neutral-200" : "bg-[#13151A] border-neutral-800"}`}>
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className={`text-sm sm:text-base font-bold tracking-[0.25em] uppercase ${isHybrid ? "text-neutral-900" : "text-white"}`}>
+              {t.specialties.tag}
+            </span>
+            <div className="w-14 h-0.5 bg-[#C59B6D] mx-auto mt-2.5 mb-4" />
+            <h2 className={`text-2xl sm:text-4xl font-extrabold uppercase ${isHybrid ? "text-neutral-900" : "text-white"}`}>
+              {t.specialties.title}
+            </h2>
+            <p className={`text-sm sm:text-base font-light mt-2 ${isHybrid ? "text-neutral-500" : "text-neutral-400"}`}>
+              {t.specialties.subtitle}
+            </p>
+          </div>
+
+          <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x ${isHybrid ? "divide-neutral-200" : "divide-neutral-800"}`}>
+            
+            {/* Column 1: Full-Cycle Accounting */}
+            <div className="py-8 md:py-4 px-6 text-center group hover:-translate-y-1.5 transition-transform duration-200">
+              <div className={`w-16 h-16 mx-auto mb-6 rounded-full flex items-center justify-center text-[#C59B6D] shadow-sm transition-all ${isHybrid ? "bg-neutral-50 border border-neutral-200 group-hover:bg-[#C59B6D] group-hover:text-white" : "bg-[#1A1C23] border border-neutral-800 group-hover:bg-[#C59B6D] group-hover:text-[#0D0F12]"}`}>
+                <Briefcase className="w-7 h-7" />
+              </div>
+              <h3 className={`text-base sm:text-lg font-bold tracking-wider uppercase mb-2.5 ${isHybrid ? "text-neutral-900" : "text-white"}`}>
+                {t.specialties.cards[0].title}
+              </h3>
+              <p className={`text-xs sm:text-sm leading-relaxed ${isHybrid ? "text-neutral-600" : "text-neutral-400"}`}>
+                {t.specialties.cards[0].desc}
+              </p>
+            </div>
+
+            {/* Column 2: Process Automation (Requested: NO mention of QuickBooks!) */}
+            <div className="py-8 md:py-4 px-6 text-center group hover:-translate-y-1.5 transition-transform duration-200">
+              <div className={`w-16 h-16 mx-auto mb-6 rounded-full flex items-center justify-center text-[#C59B6D] shadow-sm transition-all ${isHybrid ? "bg-neutral-50 border border-neutral-200 group-hover:bg-[#C59B6D] group-hover:text-white" : "bg-[#1A1C23] border border-neutral-800 group-hover:bg-[#C59B6D] group-hover:text-[#0D0F12]"}`}>
+                <Cpu className="w-7 h-7" />
+              </div>
+              <h3 className={`text-base sm:text-lg font-bold tracking-wider uppercase mb-2.5 ${isHybrid ? "text-neutral-900" : "text-white"}`}>
+                {t.specialties.cards[1].title}
+              </h3>
+              <p className={`text-xs sm:text-sm leading-relaxed ${isHybrid ? "text-neutral-600" : "text-neutral-400"}`}>
+                {t.specialties.cards[1].desc}
+              </p>
+            </div>
+
+            {/* Column 3: Legal & Compliance */}
+            <div className="py-8 md:py-4 px-6 text-center group hover:-translate-y-1.5 transition-transform duration-200">
+              <div className={`w-16 h-16 mx-auto mb-6 rounded-full flex items-center justify-center text-[#C59B6D] shadow-sm transition-all ${isHybrid ? "bg-neutral-50 border border-neutral-200 group-hover:bg-[#C59B6D] group-hover:text-white" : "bg-[#1A1C23] border border-neutral-800 group-hover:bg-[#C59B6D] group-hover:text-[#0D0F12]"}`}>
+                <Scale className="w-7 h-7" />
+              </div>
+              <h3 className={`text-base sm:text-lg font-bold tracking-wider uppercase mb-2.5 ${isHybrid ? "text-neutral-900" : "text-white"}`}>
+                {t.specialties.cards[2].title}
+              </h3>
+              <p className={`text-xs sm:text-sm leading-relaxed ${isHybrid ? "text-neutral-600" : "text-neutral-400"}`}>
+                {t.specialties.cards[2].desc}
+              </p>
+            </div>
+
+            {/* Column 4: Multi-Entity Finance */}
+            <div className="py-8 md:py-4 px-6 text-center group hover:-translate-y-1.5 transition-transform duration-200">
+              <div className={`w-16 h-16 mx-auto mb-6 rounded-full flex items-center justify-center text-[#C59B6D] shadow-sm transition-all ${isHybrid ? "bg-neutral-50 border border-neutral-200 group-hover:bg-[#C59B6D] group-hover:text-white" : "bg-[#1A1C23] border border-neutral-800 group-hover:bg-[#C59B6D] group-hover:text-[#0D0F12]"}`}>
+                <Award className="w-7 h-7" />
+              </div>
+              <h3 className={`text-base sm:text-lg font-bold tracking-wider uppercase mb-2.5 ${isHybrid ? "text-neutral-900" : "text-white"}`}>
+                {t.specialties.cards[3].title}
+              </h3>
+              <p className={`text-xs sm:text-sm leading-relaxed ${isHybrid ? "text-neutral-600" : "text-neutral-400"}`}>
+                {t.specialties.cards[3].desc}
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ======================================================== */}
+      {/* 3. SECTION: EXPERIENCIA + WIDGET "SOBRE MÍ"             */}
+      {/* (2 Columns: Ausgewählte Projekte & Über Mich Layout)     */}
+      {/* ======================================================== */}
+      <section id="experience" className={`py-20 border-b ${isHybrid ? "bg-[#F9F9FB] border-neutral-200" : "bg-[#0E1013] border-neutral-800"}`}>
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            
+            {/* Left 8 Cols: Career Record */}
+            <div className="lg:col-span-8">
+              <div className="mb-8">
+                <span className={`text-sm sm:text-base font-bold tracking-[0.25em] uppercase ${isHybrid ? "text-neutral-900" : "text-white"}`}>
+                  {t.experience.tag}
+                </span>
+                <div className="w-14 h-0.5 bg-[#C59B6D] mt-2 mb-3" />
+                <h2 className={`text-2xl sm:text-4xl font-extrabold uppercase ${isHybrid ? "text-neutral-900" : "text-white"}`}>
+                  {t.experience.title}
+                </h2>
+                <p className={`text-xs sm:text-sm mt-1 font-light ${isHybrid ? "text-neutral-500" : "text-neutral-400"}`}>
+                  {t.experience.subtitle}
+                </p>
+              </div>
+
+              {/* Selector Tabs */}
+              <div className="flex flex-wrap gap-2.5 mb-6">
+                {experience.map((exp) => (
+                  <button
+                    key={exp.id}
+                    onClick={() => setSelectedExpId(exp.id)}
+                    className={`px-4 py-2 text-xs sm:text-sm font-mono rounded-lg transition-all cursor-pointer ${
+                      selectedExpId === exp.id
+                        ? "bg-[#121316] text-[#C59B6D] font-bold shadow-md border border-[#C59B6D]"
+                        : isHybrid
+                        ? "bg-white text-neutral-600 border border-neutral-200 hover:border-[#C59B6D]"
+                        : "bg-[#16181E] text-neutral-400 border border-neutral-800 hover:border-[#C59B6D]"
+                    }`}
+                  >
+                    {exp.role.split("|")[0].trim()}
+                  </button>
+                ))}
+              </div>
+
+              {/* Detailed Active Card */}
+              {currentExp && (
+                <div className={`rounded-xl border p-6 sm:p-8 shadow-sm ${isHybrid ? "bg-white border-neutral-200" : "bg-[#14161C] border-neutral-800"}`}>
+                  <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-4 mb-5 ${isHybrid ? "border-neutral-100" : "border-neutral-800"}`}>
+                    <div>
+                      <h3 className={`text-lg sm:text-xl font-bold ${isHybrid ? "text-neutral-900" : "text-white"}`}>
+                        {currentExp.role}
+                      </h3>
+                      <div className="text-sm font-medium text-[#C59B6D] mt-1 font-mono">
+                        {currentExp.company} • {currentExp.location}
                       </div>
+                    </div>
+                    <span className={`self-start sm:self-auto text-xs font-mono font-semibold px-3 py-1 rounded ${isHybrid ? "bg-neutral-100 text-neutral-700 border border-neutral-200" : "bg-neutral-800 text-neutral-300 border border-neutral-700"}`}>
+                      {currentExp.period}
+                    </span>
+                  </div>
 
-                      {/* Skill Tags */}
-                      {item.tags && item.tags.length > 0 && (
-                        <div className="mt-5 pt-3 border-t border-[#4C718E]/30 flex flex-wrap gap-1.5">
-                          {item.tags.map((tag: string, tIdx: number) => (
-                            <span
-                              key={tIdx}
-                              className="text-[9px] font-mono px-2 py-0.5 rounded bg-black/60 border border-[#4C718E]/40 text-[#8EB0C9]"
-                            >
-                              {tag}
-                            </span>
+                  <p className={`text-sm sm:text-base leading-relaxed mb-6 font-light ${isHybrid ? "text-neutral-700" : "text-neutral-300"}`}>
+                    {currentExp.description}
+                  </p>
+
+                  {/* Achievements list */}
+                  {currentExp.achievements && currentExp.achievements.length > 0 && (
+                    <div className="space-y-3">
+                      <div className={`text-xs sm:text-sm font-bold tracking-wider uppercase ${isHybrid ? "text-neutral-900" : "text-white"}`}>
+                        {t.experience.achievementsTitle}
+                      </div>
+                      {currentExp.achievements.map((h: string, i: number) => (
+                        <div key={i} className={`flex items-start gap-3 text-xs sm:text-sm leading-relaxed ${isHybrid ? "text-neutral-600" : "text-neutral-300"}`}>
+                          <span className="w-2 h-2 rounded-full bg-[#C59B6D] mt-1.5 shrink-0" />
+                          <span>{h}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* AI Innovations if present */}
+                  {currentExp.aiInnovations && currentExp.aiInnovations.length > 0 && (
+                    <div className={`mt-6 pt-5 border-t ${isHybrid ? "border-neutral-100" : "border-neutral-800"}`}>
+                      <button
+                        type="button"
+                        onClick={() => toggleAiExp(currentExp.id)}
+                        className="w-full flex items-center justify-between text-xs sm:text-sm font-bold text-[#C59B6D] uppercase tracking-wider mb-3 cursor-pointer"
+                      >
+                        <div className="flex items-center gap-2">
+                          <Sparkles className="w-4 h-4 text-[#C59B6D]" />
+                          <span>{t.experience.aiTitle} ({currentExp.aiInnovations.length})</span>
+                        </div>
+                        <ChevronDown className={`w-4 h-4 transition-transform ${expandedAiExpIds[currentExp.id] ? "rotate-180" : ""}`} />
+                      </button>
+
+                      {expandedAiExpIds[currentExp.id] && (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                          {currentExp.aiInnovations.map((ai: any, i: number) => (
+                            <div key={i} className={`p-3.5 rounded-lg border text-xs sm:text-sm ${isHybrid ? "bg-neutral-50 border-neutral-200/80" : "bg-neutral-900 border-neutral-800"}`}>
+                              <div className={`font-bold ${isHybrid ? "text-neutral-900" : "text-white"}`}>{typeof ai === "string" ? ai : ai.title}</div>
+                              {ai.tag && <div className="text-[10px] font-mono text-[#C59B6D] mb-1">{ai.tag}</div>}
+                              {ai.summary && <div className={`leading-snug text-xs ${isHybrid ? "text-neutral-500" : "text-neutral-400"}`}>{ai.summary}</div>}
+                            </div>
                           ))}
                         </div>
                       )}
                     </div>
-                  );
-                })}
+                  )}
+
+                  {/* Tags Pills */}
+                  {currentExp.tags && currentExp.tags.length > 0 && (
+                    <div className={`mt-6 pt-5 border-t flex flex-wrap gap-2 ${isHybrid ? "border-neutral-100" : "border-neutral-800"}`}>
+                      {currentExp.tags.map((tag: string, idx: number) => (
+                        <span
+                          key={idx}
+                          className={`text-xs font-mono px-3 py-1 rounded border ${isHybrid ? "bg-neutral-50 text-neutral-700 border-neutral-200" : "bg-neutral-900 text-neutral-300 border-neutral-800"}`}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Right 4 Cols: "QUICK PROFILE" Styled Widget */}
+            <div id="profile-summary" className="lg:col-span-4">
+              <div className={`rounded-xl border p-6 sm:p-7 shadow-sm sticky top-20 ${isHybrid ? "bg-neutral-100/90 border-neutral-200" : "bg-[#16181E] border-neutral-800"}`}>
+                <h3 className={`text-sm sm:text-base font-bold tracking-[0.25em] uppercase mb-2 ${isHybrid ? "text-neutral-900" : "text-white"}`}>
+                  {t.experience.sidebar.title}
+                </h3>
+                <div className="w-10 h-0.5 bg-[#C59B6D] mb-6" />
+
+                <div className="space-y-4 text-xs sm:text-sm">
+                  <div className="flex items-start gap-3">
+                    <MapPin className="w-4 h-4 text-[#C59B6D] shrink-0 mt-0.5" />
+                    <div>
+                      <div className={`font-semibold ${isHybrid ? "text-neutral-900" : "text-white"}`}>{t.experience.sidebar.locationLabel}</div>
+                      <div className={isHybrid ? "text-neutral-600 font-light" : "text-neutral-400 font-light"}>{t.experience.sidebar.locationVal}</div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Calendar className="w-4 h-4 text-[#C59B6D] shrink-0 mt-0.5" />
+                    <div>
+                      <div className={`font-semibold ${isHybrid ? "text-neutral-900" : "text-white"}`}>{t.experience.sidebar.expLabel}</div>
+                      <div className={isHybrid ? "text-neutral-600 font-light" : "text-neutral-400 font-light"}>{t.experience.sidebar.expVal}</div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Scale className="w-4 h-4 text-[#C59B6D] shrink-0 mt-0.5" />
+                    <div>
+                      <div className={`font-semibold ${isHybrid ? "text-neutral-900" : "text-white"}`}>{t.experience.sidebar.dualLabel}</div>
+                      <div className={isHybrid ? "text-neutral-600 font-light" : "text-neutral-400 font-light"}>{t.experience.sidebar.dualVal}</div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Languages className="w-4 h-4 text-[#C59B6D] shrink-0 mt-0.5" />
+                    <div>
+                      <div className={`font-semibold ${isHybrid ? "text-neutral-900" : "text-white"}`}>{t.experience.sidebar.langLabel}</div>
+                      <div className={isHybrid ? "text-neutral-600 font-light" : "text-neutral-400 font-light"}>{t.experience.sidebar.langVal}</div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Star className="w-4 h-4 text-[#C59B6D] shrink-0 mt-0.5" />
+                    <div>
+                      <div className={`font-semibold ${isHybrid ? "text-neutral-900" : "text-white"}`}>{t.experience.sidebar.upworkLabel}</div>
+                      <div className={isHybrid ? "text-neutral-600 font-light" : "text-neutral-400 font-light"}>{t.experience.sidebar.upworkVal}</div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Send className="w-4 h-4 text-[#C59B6D] shrink-0 mt-0.5" />
+                    <div>
+                      <div className={`font-semibold ${isHybrid ? "text-neutral-900" : "text-white"}`}>{t.experience.sidebar.availLabel}</div>
+                      <div className="text-emerald-500 font-semibold">{t.experience.sidebar.availVal}</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className={`mt-6 pt-5 border-t ${isHybrid ? "border-neutral-200" : "border-neutral-800"}`}>
+                  <a
+                    href={`mailto:${personal.contact.email}`}
+                    className="w-full py-3 px-4 bg-[#121316] hover:bg-neutral-800 text-[#C59B6D] text-xs sm:text-sm font-bold tracking-wider uppercase rounded text-center block transition-colors cursor-pointer"
+                  >
+                    {t.experience.sidebar.cta}
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
 
-        {/* SOFTWARE & APPLICATION ECOSYSTEM (Multi-Column Grid) */}
-        <section id="tech-stack" className="py-20 bg-[#000000] relative">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto mb-12">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B1425] border border-[#4C718E]/60 text-xs font-mono text-[#8EB0C9] mb-3">
-                <Cpu className="w-3.5 h-3.5" />
-                <span>Operational Software & AI Stack</span>
+          </div>
+        </div>
+      </section>
+
+      {/* ======================================================== */}
+      {/* 4. SECTION: TESTIMONIOS (Continuous Marquee Animation)   */}
+      {/* (Requested: KEEP THE EXACT SAME ANIMATION FROM ORIGINAL) */}
+      {/* ======================================================== */}
+      <section id="testimonials" className={`py-20 border-b ${isHybrid ? "bg-white border-neutral-200" : "bg-[#111317] border-neutral-800"}`}>
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-xs font-mono text-[#C59B6D] mb-3">
+                <Star className="w-3.5 h-3.5 fill-[#C59B6D] text-[#C59B6D]" />
+                <span>{t.testimonials.tag}</span>
               </div>
-              <h2 className="text-2xl sm:text-4xl font-bold bg-gradient-to-r from-white via-[#E2ECF5] to-[#C9DBE9] bg-clip-text text-transparent">
-                Technical Systems &{" "}
-                <span className="font-serif italic font-normal text-[#8EB0C9]">
-                  Application Mastery
-                </span>
+              <h2 className={`text-2xl sm:text-4xl font-extrabold uppercase ${isHybrid ? "text-neutral-900" : "text-white"}`}>
+                {t.testimonials.title}
               </h2>
-              <p className="text-xs sm:text-sm text-[#8EB0C9] mt-2">
-                Core enterprise ERPs, AI coding copilots, workflow automation engines, and cloud platforms leveraged across daily operations.
+              <div className="w-14 h-0.5 bg-[#C59B6D] mt-2 mb-2" />
+              <p className={`text-xs sm:text-sm font-light ${isHybrid ? "text-neutral-500" : "text-neutral-400"}`}>
+                {t.testimonials.subtitle}
               </p>
             </div>
 
-            {/* 15 Applications: 5 columns x 3 rows on desktop, 3 columns x 5 rows on tablet */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
-              {softwareTools.map((tool) => (
+            {/* Profile links */}
+            <div className="flex flex-wrap items-center gap-3 self-start md:self-auto">
+              <a
+                href={personal.contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-mono transition-all border ${isHybrid ? "bg-[#FAFAFB] text-neutral-800 border-neutral-300 hover:border-[#C59B6D]" : "bg-[#181A22] text-white border-neutral-700 hover:border-[#C59B6D]"}`}
+              >
+                <Globe className="w-4 h-4 text-[#0A66C2]" />
+                <span>{t.testimonials.linkedinBtn}</span>
+                <ExternalLink className="w-3.5 h-3.5 text-neutral-400" />
+              </a>
+
+              <a
+                href={personal.contact.upwork}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-mono transition-all border ${isHybrid ? "bg-[#FAFAFB] text-neutral-800 border-neutral-300 hover:border-[#C59B6D]" : "bg-[#181A22] text-white border-neutral-700 hover:border-[#C59B6D]"}`}
+              >
+                <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
+                <span>{t.testimonials.upworkBtn}</span>
+                <ExternalLink className="w-3.5 h-3.5 text-neutral-400" />
+              </a>
+            </div>
+          </div>
+
+          {/* Segmented Filter Tabs */}
+          <div className={`flex flex-wrap items-center gap-2.5 mb-6 border-b pb-4 ${isHybrid ? "border-neutral-200" : "border-neutral-800"}`}>
+            <button
+              onClick={() => setTestimonialTab("all")}
+              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-mono font-semibold transition-all flex items-center gap-2 cursor-pointer ${
+                testimonialTab === "all"
+                  ? "bg-[#C59B6D] text-[#0D0F12] font-bold shadow"
+                  : isHybrid
+                  ? "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
+                  : "bg-neutral-800 text-neutral-300 hover:bg-neutral-700"
+              }`}
+            >
+              <span>{t.testimonials.tabs.all}</span>
+              <span className="px-2 py-0.5 rounded-full bg-black/20 text-[10px] font-bold">
+                {(freelanceTestimonials?.length || 0) + (linkedinRecommendations?.length || 0)}
+              </span>
+            </button>
+
+            <button
+              onClick={() => setTestimonialTab("upwork")}
+              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-mono font-semibold transition-all flex items-center gap-2 cursor-pointer ${
+                testimonialTab === "upwork"
+                  ? "bg-[#C59B6D] text-[#0D0F12] font-bold shadow"
+                  : isHybrid
+                  ? "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
+                  : "bg-neutral-800 text-neutral-300 hover:bg-neutral-700"
+              }`}
+            >
+              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+              <span>{t.testimonials.tabs.upwork}</span>
+              <span className="px-2 py-0.5 rounded-full bg-black/20 text-[10px] font-bold">
+                {freelanceTestimonials?.length || 0}
+              </span>
+            </button>
+
+            <button
+              onClick={() => setTestimonialTab("linkedin")}
+              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-mono font-semibold transition-all flex items-center gap-2 cursor-pointer ${
+                testimonialTab === "linkedin"
+                  ? "bg-[#C59B6D] text-[#0D0F12] font-bold shadow"
+                  : isHybrid
+                  ? "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
+                  : "bg-neutral-800 text-neutral-300 hover:bg-neutral-700"
+              }`}
+            >
+              <span>{t.testimonials.tabs.linkedin}</span>
+              <span className="px-2 py-0.5 rounded-full bg-black/20 text-[10px] font-bold">
+                {linkedinRecommendations?.length || 0}
+              </span>
+            </button>
+          </div>
+
+          {/* Marquee Controls & Indicator */}
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div className="flex items-center gap-2 text-xs font-mono text-neutral-400">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>{t.testimonials.marqueeHint}</span>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => setIsMarqueePaused(!isMarqueePaused)}
+                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-mono transition-all cursor-pointer ${
+                  isHybrid
+                    ? "bg-white border-neutral-300 text-neutral-700 hover:border-[#C59B6D]"
+                    : "bg-neutral-800 border-neutral-700 text-neutral-300 hover:border-[#C59B6D]"
+                }`}
+                title={isMarqueePaused ? t.testimonials.playBtn : t.testimonials.pauseBtn}
+              >
+                {isMarqueePaused ? (
+                  <>
+                    <Play className="w-3 h-3 fill-emerald-500 text-emerald-500" />
+                    <span>{t.testimonials.playBtn}</span>
+                  </>
+                ) : (
+                  <>
+                    <Pause className="w-3 h-3 fill-amber-500 text-amber-500" />
+                    <span>{t.testimonials.pauseBtn}</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+
+          {/* Infinite Marquee Track with Edge Fades */}
+          <div className="relative w-full overflow-hidden py-4 -mx-6 sm:-mx-10 lg:-mx-16 px-6 sm:px-10 lg:px-16">
+            <div className={`absolute left-0 top-0 bottom-0 w-20 sm:w-32 z-20 pointer-events-none ${isHybrid ? "bg-gradient-to-r from-white via-white/80 to-transparent" : "bg-gradient-to-r from-[#111317] via-[#111317]/80 to-transparent"}`} />
+            <div className={`absolute right-0 top-0 bottom-0 w-20 sm:w-32 z-20 pointer-events-none ${isHybrid ? "bg-gradient-to-l from-white via-white/80 to-transparent" : "bg-gradient-to-l from-[#111317] via-[#111317]/80 to-transparent"}`} />
+
+            <div
+              key={testimonialTab}
+              style={{ animationPlayState: isMarqueePaused ? "paused" : undefined }}
+              className="animate-marquee-slow flex items-stretch gap-6"
+            >
+              {marqueeList.map((item: any, idx: number) => (
                 <div
-                  key={tool.id}
-                  className="tech-card p-4 sm:p-5 rounded-2xl flex flex-col justify-between glow-card-hover border border-[#4C718E]/40 bg-[#0B1425]/85 hover:border-[#8EB0C9]/80 group transition-all text-left shadow-lg shadow-black/40 relative overflow-hidden"
+                  key={`${item.id}-${idx}`}
+                  className={`w-[340px] sm:w-[420px] shrink-0 p-6 rounded-xl flex flex-col justify-between border transition-all text-left select-none shadow-sm hover:shadow-md ${
+                    isHybrid ? "bg-[#FAFAFB] border-neutral-200 hover:border-[#C59B6D]" : "bg-[#16181E] border-neutral-800 hover:border-[#C59B6D]"
+                  }`}
                 >
-                  {/* Subtle top glow line in brand color on hover */}
-                  <div
-                    className="absolute top-0 left-0 right-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity"
-                    style={{ backgroundColor: tool.brandColor }}
-                  />
-
                   <div>
-                    {/* Top: Icon micro-dock + Badge */}
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <div className="w-11 h-11 rounded-xl bg-black/60 border border-[#4C718E]/40 flex items-center justify-center group-hover:border-[#8EB0C9]/70 group-hover:scale-105 transition-all shadow-inner">
-                        {tool.icon}
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-full bg-[#0D0F12] text-[#C59B6D] font-bold text-xs flex items-center justify-center font-mono border border-[#C59B6D]/30">
+                          {item.initials}
+                        </div>
+                        <div>
+                          <div className={`text-sm font-bold ${isHybrid ? "text-neutral-900" : "text-white"}`}>
+                            {item.author}
+                          </div>
+                          <div className="text-xs text-neutral-400 font-mono mt-0.5">
+                            {item.role}
+                          </div>
+                        </div>
                       </div>
-                      {(() => {
-                        const cat = (tool.category + " " + tool.badge).toLowerCase();
-                        const isAi = cat.includes("ai") || cat.includes("code") || cat.includes("copilot") || cat.includes("automation") || cat.includes("protocol") || cat.includes("integration");
-                        const isFinance = cat.includes("accounting") || cat.includes("erp") || cat.includes("spreadsheet") || cat.includes("finance");
-
-                        const badgeClass = isAi
-                          ? "bg-sky-950/70 border-sky-500/40 text-sky-300"
-                          : isFinance
-                          ? "bg-emerald-950/70 border-emerald-500/40 text-emerald-300"
-                          : "bg-black/60 border-[#4C718E]/40 text-[#8EB0C9]";
-
-                        return (
-                          <span className={`text-[9px] font-mono px-2 py-0.5 rounded border ${badgeClass}`}>
-                            {tool.badge}
-                          </span>
-                        );
-                      })()}
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-300 border border-amber-500/30 flex items-center gap-1">
+                        <Star className="w-3 h-3 fill-current" />
+                        <span>5.0</span>
+                      </span>
                     </div>
 
-                    {/* Title & Category */}
-                    <h3 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#C9DBE9] transition-colors leading-tight">
-                      {tool.name}
-                    </h3>
-                    <p className="text-[10px] font-mono mt-1 font-medium flex items-center gap-1.5">
-                      {(() => {
-                        const cat = (tool.category + " " + tool.badge).toLowerCase();
-                        const isAi = cat.includes("ai") || cat.includes("code") || cat.includes("copilot") || cat.includes("automation") || cat.includes("protocol") || cat.includes("integration");
-                        const isFinance = cat.includes("accounting") || cat.includes("erp") || cat.includes("spreadsheet") || cat.includes("finance");
-
-                        const dotColor = isAi ? "bg-sky-400" : isFinance ? "bg-emerald-400" : "bg-[#8EB0C9]";
-                        const textColor = isAi ? "text-sky-300/90" : isFinance ? "text-emerald-300/90" : "text-[#8EB0C9]";
-
-                        return (
-                          <>
-                            <span className={`w-1.5 h-1.5 rounded-full ${dotColor} shrink-0`} />
-                            <span className={textColor}>{tool.category}</span>
-                          </>
-                        );
-                      })()}
+                    <p className={`text-xs sm:text-sm italic leading-relaxed font-light ${isHybrid ? "text-neutral-700" : "text-neutral-300"}`}>
+                      &ldquo;{item.quote}&rdquo;
                     </p>
+                  </div>
 
-                    {/* Subtitle / Description */}
-                    <p className="text-[11px] text-[#6B88A2] mt-2 leading-relaxed line-clamp-2">
-                      {tool.subtitle}
-                    </p>
+                  <div className={`mt-5 pt-3 border-t flex justify-between items-center text-xs font-mono text-neutral-400 ${isHybrid ? "border-neutral-200" : "border-neutral-800"}`}>
+                    <span>{item.relationship}</span>
+                    <span>{item.date}</span>
                   </div>
                 </div>
               ))}
             </div>
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
 
-      {/* FOOTER */}
-      <footer className="border-t border-[#4C718E]/30 bg-black py-8 relative z-10 font-mono text-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-400" />
-            <p className="text-[#6B88A2]">
-              © {new Date().getFullYear()} Alfredo Ferrer
+      {/* ======================================================== */}
+      {/* 5. SECTION: CREDENCIALES & CERTIFICACIONES               */}
+      {/* ======================================================== */}
+      <section id="certifications" className={`py-20 border-b ${isHybrid ? "bg-[#F9F9FB] border-neutral-200" : "bg-[#0E1013] border-neutral-800"}`}>
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className={`text-sm sm:text-base font-bold tracking-[0.25em] uppercase ${isHybrid ? "text-neutral-900" : "text-white"}`}>
+              {t.certifications.tag}
+            </span>
+            <div className="w-14 h-0.5 bg-[#C59B6D] mx-auto mt-2 mb-3" />
+            <h2 className={`text-2xl sm:text-4xl font-extrabold uppercase ${isHybrid ? "text-neutral-900" : "text-white"}`}>
+              {t.certifications.title}
+            </h2>
+            <p className={`text-xs sm:text-sm font-light mt-1 ${isHybrid ? "text-neutral-500" : "text-neutral-400"}`}>
+              {t.certifications.subtitle}
             </p>
           </div>
 
-          <div className="flex items-center gap-5 text-[#8EB0C9]">
-            <a href="#hero" className="hover:text-white transition-colors">
-              Top
-            </a>
-            <a
-              href="/docs/CV-Alfredo-Ferrer.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
-            >
-              Resume (PDF)
-            </a>
-            <a
-              href={personal.contact.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
-            >
-              WhatsApp
-            </a>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {certifications.map((cert, idx) => (
+              <div
+                key={idx}
+                onClick={() => setActiveCertModal(cert)}
+                className={`p-6 rounded-xl border cursor-pointer transition-all shadow-sm flex flex-col justify-between group hover:-translate-y-1 ${
+                  isHybrid
+                    ? "bg-white border-neutral-200 hover:border-[#C59B6D] hover:shadow-md"
+                    : "bg-[#14161C] border-neutral-800 hover:border-[#C59B6D] hover:shadow-md"
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className={`text-xs font-mono font-bold tracking-wider px-2.5 py-1 rounded ${isHybrid ? "bg-neutral-100 text-neutral-800 border border-neutral-200" : "bg-neutral-800 text-neutral-300 border border-neutral-700"}`}>
+                      {cert.badge}
+                    </span>
+                    <Eye className="w-4 h-4 text-neutral-400 group-hover:text-[#C59B6D] transition-colors" />
+                  </div>
+
+                  <h3 className={`text-sm sm:text-base font-bold group-hover:text-[#C59B6D] transition-colors leading-snug ${isHybrid ? "text-neutral-900" : "text-white"}`}>
+                    {cert.name}
+                  </h3>
+                  <p className="text-xs text-neutral-400 mt-1">{cert.issuer}</p>
+
+                  {cert.credentialId && (
+                    <p className="text-xs font-mono text-neutral-400 mt-2.5">
+                      ID: <span className={isHybrid ? "text-neutral-700" : "text-neutral-300"}>{cert.credentialId}</span>
+                    </p>
+                  )}
+                </div>
+
+                <div className={`mt-5 pt-3 border-t text-xs font-mono text-[#C59B6D] flex items-center justify-between ${isHybrid ? "border-neutral-100" : "border-neutral-800"}`}>
+                  <span>{t.certifications.viewDoc}</span>
+                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ======================================================== */}
+      {/* 6. SECTION: STACK TECNOLÓGICO Y SOFTWARE                 */}
+      {/* ======================================================== */}
+      <section id="tech-stack" className={`py-20 border-b ${isHybrid ? "bg-white border-neutral-200" : "bg-[#111317] border-neutral-800"}`}>
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className={`text-sm sm:text-base font-bold tracking-[0.25em] uppercase ${isHybrid ? "text-neutral-900" : "text-white"}`}>
+              {t.techStack.tag}
+            </span>
+            <div className="w-14 h-0.5 bg-[#C59B6D] mx-auto mt-2 mb-3" />
+            <h2 className={`text-2xl sm:text-4xl font-extrabold uppercase ${isHybrid ? "text-neutral-900" : "text-white"}`}>
+              {t.techStack.title}
+            </h2>
+            <p className={`text-xs sm:text-sm font-light mt-1 ${isHybrid ? "text-neutral-500" : "text-neutral-400"}`}>
+              {t.techStack.subtitle}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            {softwareTools.map((tool) => (
+              <div
+                key={tool.id}
+                className={`p-5 rounded-xl border transition-all flex flex-col justify-between group shadow-sm hover:-translate-y-1 ${
+                  isHybrid
+                    ? "bg-[#FAFAFB] border-neutral-200 hover:border-[#C59B6D] hover:shadow-md"
+                    : "bg-[#16181E] border-neutral-800 hover:border-[#C59B6D] hover:shadow-md"
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-3.5">
+                    <div className={`w-11 h-11 rounded-lg border flex items-center justify-center ${isHybrid ? "bg-white border-neutral-200" : "bg-neutral-900 border-neutral-800"}`}>
+                      {tool.icon}
+                    </div>
+                    <span className={`text-[10px] font-mono px-2 py-0.5 rounded ${isHybrid ? "bg-neutral-100 text-neutral-600" : "bg-neutral-800 text-neutral-400"}`}>
+                      {tool.badge}
+                    </span>
+                  </div>
+
+                  <h3 className={`text-sm font-bold group-hover:text-[#C59B6D] transition-colors ${isHybrid ? "text-neutral-900" : "text-white"}`}>
+                    {tool.name}
+                  </h3>
+                  <p className="text-xs text-[#C59B6D] font-mono mt-0.5">{tool.category}</p>
+                  <p className={`text-xs mt-2 leading-relaxed line-clamp-2 ${isHybrid ? "text-neutral-600" : "text-neutral-400"}`}>
+                    {tool.subtitle}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ======================================================== */}
+      {/* 7. FOOTER                                                */}
+      {/* ======================================================== */}
+      <footer id="contact" className="bg-[#0C0D10] text-white py-16 border-t border-neutral-800">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center justify-between border-b border-neutral-800 pb-12">
+            
+            <div className="lg:col-span-5">
+              <h3 className="text-xl sm:text-2xl font-extrabold tracking-wider text-white uppercase leading-tight">
+                {t.footer.headline}
+              </h3>
+              <div className="w-14 h-0.5 bg-[#C59B6D] my-3" />
+              <p className="text-xs sm:text-sm text-neutral-400 font-light max-w-md leading-relaxed">
+                {t.footer.subtitle}
+              </p>
+            </div>
+
+            <div className="lg:col-span-7 flex flex-wrap items-center justify-start lg:justify-end gap-6 sm:gap-8 text-xs sm:text-sm font-mono">
+              <a
+                href={`mailto:${personal.contact.email}`}
+                className="flex items-center gap-3 text-neutral-300 hover:text-[#C59B6D] transition-colors group cursor-pointer"
+              >
+                <div className="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#C59B6D] group-hover:border-[#C59B6D] transition-colors">
+                  <Mail className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="text-[10px] text-neutral-500 uppercase">{t.footer.emailLabel}</div>
+                  <span className="text-white group-hover:text-[#C59B6D] transition-colors">{personal.contact.email}</span>
+                </div>
+              </a>
+
+              <a
+                href={personal.contact.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 text-neutral-300 hover:text-[#C59B6D] transition-colors group cursor-pointer"
+              >
+                <div className="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#C59B6D] group-hover:border-[#C59B6D] transition-colors">
+                  <Phone className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="text-[10px] text-neutral-500 uppercase">{t.footer.phoneLabel}</div>
+                  <span className="text-white group-hover:text-[#C59B6D] transition-colors">{personal.contact.phoneFormatted}</span>
+                </div>
+              </a>
+
+              <a
+                href={personal.contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 text-neutral-300 hover:text-[#C59B6D] transition-colors group cursor-pointer"
+              >
+                <div className="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#C59B6D] group-hover:border-[#C59B6D] transition-colors">
+                  <Globe className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="text-[10px] text-neutral-500 uppercase">{t.footer.linkedinLabel}</div>
+                  <span className="text-white group-hover:text-[#C59B6D] transition-colors">/in/alfredojferrer</span>
+                </div>
+              </a>
+            </div>
+
+          </div>
+
+          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-neutral-500 gap-4">
+            <div>
+              {t.footer.copyright}
+            </div>
+            <div className="flex gap-6">
+              <a href="#hero" className="hover:text-white transition-colors cursor-pointer">{t.footer.top}</a>
+              <a href="/" className="hover:text-[#C59B6D] transition-colors underline cursor-pointer">{t.footer.original}</a>
+            </div>
           </div>
         </div>
       </footer>
 
-      {/* CERTIFICATION MODAL VIEWER */}
+      {/* Modal for PDF inspection */}
       {activeCertModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm">
-          <div className="tech-card max-w-lg w-full p-6 sm:p-7 rounded-2xl border border-[#4C718E] relative shadow-2xl bg-[#0B1425]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+          <div className="max-w-lg w-full p-6 sm:p-8 rounded-xl bg-white text-neutral-900 border border-neutral-200 shadow-2xl relative">
             <button
               onClick={() => setActiveCertModal(null)}
-              className="absolute top-4 right-4 w-7 h-7 rounded-lg bg-black border border-[#4C718E]/60 flex items-center justify-center text-[#8EB0C9] hover:text-white transition-colors"
+              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-500 hover:text-black transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
 
             <div className="flex items-center gap-2 mb-2">
-              <Award className="w-4 h-4 text-[#8EB0C9]" />
-              <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#8EB0C9]">
-                Official Credential Record
+              <Award className="w-5 h-5 text-[#C59B6D]" />
+              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#C59B6D]">
+                {t.certifications.modal.tag}
               </span>
             </div>
 
-            <h3 className="text-lg font-bold text-white leading-snug">{activeCertModal.name}</h3>
-            <p className="text-xs text-[#8EB0C9] mt-0.5">{activeCertModal.issuer}</p>
+            <h3 className="text-lg sm:text-xl font-bold text-neutral-900 leading-snug">
+              {activeCertModal.name}
+            </h3>
+            <p className="text-xs sm:text-sm text-neutral-500 mt-1">{activeCertModal.issuer}</p>
 
-            <div className="mt-4 p-3.5 rounded-xl bg-black border border-[#4C718E]/50 space-y-2 font-mono text-xs">
+            <div className="mt-5 p-4 rounded-lg bg-neutral-50 border border-neutral-200 space-y-2.5 font-mono text-xs sm:text-sm">
               <div className="flex justify-between">
-                <span className="text-[#6B88A2]">Status:</span>
-                <span className="font-semibold text-emerald-400">{activeCertModal.badge}</span>
+                <span className="text-neutral-500">{t.certifications.modal.status}</span>
+                <span className="font-semibold text-emerald-700">{activeCertModal.badge}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6B88A2]">Issued:</span>
-                <span className="text-white">{activeCertModal.issued}</span>
+                <span className="text-neutral-500">{t.certifications.modal.issued}</span>
+                <span className="text-neutral-800">{activeCertModal.issued}</span>
               </div>
               {activeCertModal.credentialId && (
                 <div className="flex justify-between">
-                  <span className="text-[#6B88A2]">License ID:</span>
-                  <span className="text-[#8EB0C9]">{activeCertModal.credentialId}</span>
+                  <span className="text-neutral-500">{t.certifications.modal.licenseId}</span>
+                  <span className="text-neutral-800">{activeCertModal.credentialId}</span>
                 </div>
               )}
               {activeCertModal.score && (
                 <div className="flex justify-between">
-                  <span className="text-[#6B88A2]">Verified Score:</span>
-                  <span className="text-[#8EB0C9]">{activeCertModal.score}</span>
+                  <span className="text-neutral-500">{t.certifications.modal.score}</span>
+                  <span className="text-neutral-800">{activeCertModal.score}</span>
                 </div>
               )}
             </div>
 
-            <div className="mt-5 flex items-center gap-2.5">
+            <div className="mt-6 flex items-center gap-3">
               <a
                 href={activeCertModal.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 py-2.5 rounded-xl bg-[#1F3952] hover:bg-[#284969] border border-[#4C718E] text-xs font-mono font-semibold uppercase tracking-wider text-white text-center flex items-center justify-center gap-2 transition-all"
+                className="flex-1 py-3 rounded bg-[#C59B6D] hover:bg-[#B88E5D] text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-[#0D0F12] text-center flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
-                <FileText className="w-3.5 h-3.5" />
-                <span>Open Document (PDF)</span>
+                <FileText className="w-4 h-4" />
+                <span>{t.certifications.modal.openPdf}</span>
               </a>
               <button
                 onClick={() => setActiveCertModal(null)}
-                className="px-4 py-2.5 rounded-xl bg-black hover:bg-[#0B1425] border border-[#4C718E]/60 text-xs font-mono text-[#8EB0C9]"
+                className="px-5 py-3 rounded bg-neutral-100 hover:bg-neutral-200 text-xs sm:text-sm font-mono text-neutral-700 cursor-pointer"
               >
-                Close
+                {t.certifications.modal.close}
               </button>
             </div>
           </div>
